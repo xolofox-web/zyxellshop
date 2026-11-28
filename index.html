@@ -1,0 +1,2912 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Arka — Premium Application Store</title>
+<meta name="description" content="Toko aplikasi premium dan produk digital. Lisensi terverifikasi, pengiriman otomatis, pembayaran QRIS." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root{
+  /* Color */
+  --paper:#FAFAF7;
+  --surface:#FFFFFF;
+  --ink:#111110;
+  --ink-2:#3A3A35;
+  --muted:#72726A;
+  --line:#E8E8E1;
+  --line-2:#D8D8D0;
+  --accent:#1B4D3E;
+  --accent-soft:#E9F0EC;
+  --accent-border:#C6D8CF;
+  --warn:#8A5D00;
+  --warn-soft:#FBF3E0;
+  --warn-border:#EBDCB6;
+  --danger:#9E3B2A;
+  --danger-soft:#FAEAE6;
+  --danger-border:#EFCFC7;
+
+  /* Typography */
+  --font-display:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+
+  /* Radius */
+  --radius-sm:6px;
+  --radius:8px;
+  --radius-lg:12px;
+  --radius-xl:16px;
+
+  /* Layout */
+  --maxw:1200px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+
+/* ============================================================
+   RESET
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:14.5px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  font-feature-settings:'cv02','cv03','cv04','cv11';
+  text-rendering:optimizeLegibility;
+}
+img,svg{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+::selection{background:var(--accent);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.container{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 28px}
+.section{padding:88px 0}
+.section + .section{border-top:1px solid var(--line)}
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+.eyebrow{
+  font-family:var(--font-display);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:500}
+h1{font-size:clamp(30px,3.6vw,42px);line-height:1.06;letter-spacing:-.038em}
+h2{font-size:clamp(21px,2.4vw,28px);line-height:1.14;letter-spacing:-.032em}
+h3{font-size:16px;line-height:1.35;letter-spacing:-.018em;font-weight:550}
+h4{font-size:13px;line-height:1.4;letter-spacing:-.01em;font-weight:550}
+.lead{color:var(--ink-2);font-size:15px;line-height:1.6;max-width:52ch}
+.small{font-size:12.5px;color:var(--muted)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;letter-spacing:.02em}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(250,250,247,.86);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:32px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand-mark{
+  width:28px;height:28px;border-radius:8px;background:var(--ink);
+  display:grid;place-items:center;color:var(--paper);flex:none;
+}
+.brand-name{
+  font-family:var(--font-display);font-size:15.5px;font-weight:600;letter-spacing:-.028em;
+}
+.brand-name span{color:var(--muted);font-weight:450}
+
+.nav{display:flex;align-items:center;gap:2px}
+.nav a{
+  padding:7px 12px;border-radius:7px;font-size:13.5px;color:var(--ink-2);
+  font-weight:450;transition:background .16s var(--ease),color .16s var(--ease);
+}
+.nav a:hover{background:var(--line);color:var(--ink)}
+.nav a.active{color:var(--ink);font-weight:500;background:var(--line)}
+
+.header-search{flex:1;max-width:300px;margin-left:auto;position:relative}
+.header-search input{
+  width:100%;height:36px;border-radius:8px;border:1px solid var(--line-2);
+  background:var(--surface);padding:0 12px 0 34px;font-size:13px;outline:none;
+  transition:border-color .16s var(--ease),box-shadow .16s var(--ease);
+}
+.header-search input::placeholder{color:#A0A096}
+.header-search input:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(17,17,16,.06)}
+.header-search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:#A0A096}
+
+.header-actions{display:flex;align-items:center;gap:8px;flex:none}
+.mobile-toggle{
+  display:none;background:none;border:1px solid var(--line-2);border-radius:8px;
+  width:36px;height:36px;align-items:center;justify-content:center;cursor:pointer;
+}
+
+.mobile-nav{display:none;border-top:1px solid var(--line);background:var(--paper);padding:8px 28px 20px}
+.mobile-nav.open{display:block}
+.mobile-nav a{display:block;padding:11px 0;font-size:15px;border-bottom:1px solid var(--line)}
+.mobile-nav a:last-child{border-bottom:none}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:42px;padding:0 18px;border-radius:var(--radius-sm);border:1px solid transparent;
+  font-family:var(--font-display);font-size:13.5px;font-weight:500;letter-spacing:-.01em;
+  cursor:pointer;white-space:nowrap;background:none;
+  transition:background .16s var(--ease),border-color .16s var(--ease),color .16s var(--ease),transform .06s;
+}
+.btn:active{transform:translateY(.5px)}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{background:#000}
+.btn-ghost{border-color:var(--line-2);color:var(--ink);background:var(--surface)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn-quiet{color:var(--ink-2);padding:0 10px}
+.btn-quiet:hover{background:var(--line);color:var(--ink)}
+.btn-sm{height:33px;padding:0 13px;font-size:12.5px;border-radius:6px}
+.btn-block{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* ============================================================
+   PILLS
+   ============================================================ */
+.pill{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11.5px;font-weight:500;letter-spacing:-.005em;line-height:1.4;
+  padding:3px 10px;border-radius:999px;border:1px solid var(--line-2);
+  background:var(--surface);color:var(--ink-2);white-space:nowrap;
+}
+.pill .dot{width:5px;height:5px;border-radius:50%;background:currentColor;flex:none}
+.pill-ok{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent)}
+.pill-warn{background:var(--warn-soft);border-color:var(--warn-border);color:var(--warn)}
+.pill-bad{background:var(--danger-soft);border-color:var(--danger-border);color:var(--danger)}
+.pill-mute{background:var(--paper);border-color:var(--line);color:var(--muted)}
+
+/* ============================================================
+   APP MARKS
+   ============================================================ */
+.mark{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:var(--s,44px);height:var(--s,44px);border-radius:calc(var(--s,44px)*.26);
+  border:1px solid rgba(17,17,16,.08);
+  font-family:var(--font-display);
+  font-size:calc(var(--s,44px)*.34);font-weight:600;letter-spacing:-.03em;color:var(--ink);
+  user-select:none;transition:transform .2s var(--ease);
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{padding:96px 0 80px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1fr 320px;gap:72px;align-items:end}
+.hero-eyebrow{
+  display:flex;align-items:center;gap:14px;margin-bottom:24px;
+  font-family:var(--font-display);font-size:11px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+}
+.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--ink)}
+.hero h1{
+  font-size:clamp(36px,5.2vw,60px);line-height:1.02;
+  letter-spacing:-.045em;font-weight:500;margin-bottom:26px;
+}
+.hero .lead{max-width:42ch;margin-bottom:32px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.hero-stats{border-left:1px solid var(--line);padding-left:40px}
+.hero-stat{padding:20px 0;border-bottom:1px solid var(--line)}
+.hero-stat:first-child{padding-top:0}
+.hero-stat:last-child{border-bottom:none;padding-bottom:0}
+.hero-stat b{
+  display:block;font-family:var(--font-display);font-size:24px;font-weight:500;
+  letter-spacing:-.032em;margin-bottom:4px;
+}
+.hero-stat span{font-size:12.5px;color:var(--muted);line-height:1.4}
+
+/* ============================================================
+   TRUST STRIP
+   ============================================================ */
+.trust-wrap{margin-top:0}
+.trust{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--line);border-radius:var(--radius-lg);
+  background:var(--surface);overflow:hidden;
+}
+.trust-item{
+  padding:24px 24px;border-right:1px solid var(--line);
+  display:flex;gap:14px;align-items:flex-start;
+}
+.trust-item:last-child{border-right:none}
+.trust-item svg{color:var(--accent);flex:none;margin-top:2px}
+.trust-item b{display:block;font-family:var(--font-display);font-size:13px;font-weight:550;letter-spacing:-.012em}
+.trust-item span{display:block;font-size:12px;color:var(--muted);line-height:1.45;margin-top:2px}
+
+/* ============================================================
+   SECTION HEAD
+   ============================================================ */
+.section-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+  margin-bottom:40px;padding-bottom:24px;border-bottom:1px solid var(--line);
+}
+.section-head h2{margin-top:10px}
+.section-head p{color:var(--muted);font-size:13.5px;margin-top:6px;max-width:52ch}
+
+/* ============================================================
+   FEATURED
+   ============================================================ */
+.featured-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border:1px solid var(--line);border-radius:var(--radius-lg);
+  background:var(--surface);overflow:hidden;
+}
+.featured-item{
+  padding:32px 28px;border-right:1px solid var(--line);
+  display:flex;flex-direction:column;gap:20px;
+  transition:background .2s var(--ease);
+}
+.featured-item:last-child{border-right:none}
+.featured-item:hover{background:var(--paper)}
+.featured-item h3{margin-bottom:6px}
+.featured-item p{font-size:13px;color:var(--muted);line-height:1.55;flex:1}
+.featured-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding-top:18px;border-top:1px solid var(--line);
+}
+.price{font-family:var(--font-display);font-size:15px;font-weight:550;letter-spacing:-.022em}
+.price small{font-size:12px;font-weight:400;color:var(--muted);letter-spacing:0;font-family:var(--font-body)}
+.featured-foot svg{transition:transform .2s var(--ease)}
+.featured-item:hover .featured-foot svg{transform:translateX(3px)}
+
+/* ============================================================
+   CATEGORIES
+   ============================================================ */
+.cat-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--line);border-left:1px solid var(--line);
+  border-radius:var(--radius-lg);overflow:hidden;
+  border-right:1px solid var(--line);
+}
+.cat-item{
+  padding:22px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  transition:background .16s var(--ease);
+}
+.cat-item:nth-child(4n){border-right:none}
+.cat-item:hover{background:var(--surface)}
+.cat-item b{display:block;font-family:var(--font-display);font-size:14px;font-weight:550;letter-spacing:-.015em}
+.cat-item span{font-size:12px;color:var(--muted)}
+.cat-item svg{color:var(--muted);flex:none;transition:transform .18s var(--ease),color .18s}
+.cat-item:hover svg{transform:translateX(2px);color:var(--ink)}
+
+/* ============================================================
+   BEST SELLING
+   ============================================================ */
+.rank-list{border-top:1px solid var(--line)}
+.rank-row{
+  display:grid;grid-template-columns:48px 1fr 140px 110px 100px;gap:24px;align-items:center;
+  padding:18px 0;border-bottom:1px solid var(--line);
+  transition:background .16s var(--ease);
+}
+.rank-row:hover{background:var(--surface)}
+.rank-num{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:500}
+.rank-name{display:flex;align-items:center;gap:14px;min-width:0}
+.rank-name b{
+  font-family:var(--font-display);font-size:14.5px;font-weight:550;letter-spacing:-.015em;
+  display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.rank-name span{font-size:12px;color:var(--muted)}
+.rank-cat{font-size:12.5px;color:var(--muted)}
+.rank-price{
+  font-family:var(--font-display);font-size:14px;font-weight:550;
+  text-align:right;font-variant-numeric:tabular-nums;letter-spacing:-.015em;
+}
+
+/* ============================================================
+   RECENT
+   ============================================================ */
+.recent-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;
+}
+.recent-item{
+  background:var(--surface);padding:22px;
+  display:flex;flex-direction:column;gap:14px;
+  transition:background .16s var(--ease);
+}
+.recent-item:hover{background:var(--paper)}
+.recent-item b{
+  display:block;font-family:var(--font-display);font-size:13.5px;font-weight:550;
+  letter-spacing:-.012em;
+}
+.recent-item span{font-size:12px;color:var(--muted)}
+
+/* ============================================================
+   CTA
+   ============================================================ */
+.cta{
+  background:var(--ink);color:var(--paper);border-radius:var(--radius-lg);
+  padding:48px 48px;display:flex;align-items:center;justify-content:space-between;gap:40px;
+}
+.cta h2{color:#fff;letter-spacing:-.032em}
+.cta p{color:#A5A59D;font-size:13.5px;margin-top:8px;max-width:46ch}
+.cta .btn-primary{background:var(--paper);color:var(--ink)}
+.cta .btn-primary:hover{background:#fff}
+
+/* ============================================================
+   PAGE HEAD
+   ============================================================ */
+.page-head{padding:48px 0 0}
+.breadcrumb{
+  display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);
+  margin-bottom:24px;flex-wrap:wrap;
+}
+.breadcrumb a:hover{color:var(--ink)}
+.breadcrumb svg{opacity:.5;flex:none}
+.page-title{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+
+/* ============================================================
+   TOOLBAR / FILTERS
+   ============================================================ */
+.toolbar{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:20px 0;border-bottom:1px solid var(--line);margin-top:24px;
+}
+.chip-group{display:flex;gap:2px;flex-wrap:wrap}
+.chip{
+  padding:6px 12px;border-radius:7px;font-size:12.5px;color:var(--ink-2);
+  border:1px solid transparent;cursor:pointer;background:none;font-weight:450;
+  transition:background .15s var(--ease),color .15s,border-color .15s;
+}
+.chip:hover{background:var(--line)}
+.chip.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.select{
+  height:34px;border:1px solid var(--line-2);border-radius:7px;background:var(--surface);
+  padding:0 32px 0 12px;font-size:12.5px;cursor:pointer;outline:none;appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2372726A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat:no-repeat;background-position:right 10px center;
+}
+.select:focus{border-color:var(--ink)}
+.toolbar-right{margin-left:auto;display:flex;gap:8px;align-items:center}
+
+/* ============================================================
+   CATALOG LIST
+   ============================================================ */
+.app-list{border-top:1px solid var(--line)}
+.app-row{
+  display:grid;grid-template-columns:52px 1fr 130px 110px 130px;gap:24px;align-items:center;
+  padding:20px 0;border-bottom:1px solid var(--line);
+  transition:background .16s var(--ease);
+}
+.app-row:hover{background:var(--surface)}
+.app-main{min-width:0}
+.app-main b{font-family:var(--font-display);font-size:14.5px;font-weight:550;letter-spacing:-.015em;display:block}
+.app-main .meta{font-size:12px;color:var(--muted);margin-top:1px}
+.app-main .desc{
+  font-size:12.5px;color:var(--ink-2);margin-top:6px;line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
+}
+.app-price{
+  text-align:right;font-family:var(--font-display);font-size:14px;font-weight:550;
+  font-variant-numeric:tabular-nums;letter-spacing:-.015em;
+}
+.app-price small{display:block;font-size:11px;font-weight:400;color:var(--muted);letter-spacing:0;margin-top:1px;font-family:var(--font-body)}
+
+/* ============================================================
+   PAGINATION
+   ============================================================ */
+.pagination{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:24px 0 0;flex-wrap:wrap;
+}
+.page-btns{display:flex;gap:4px}
+.page-btn{
+  min-width:34px;height:34px;padding:0 10px;border-radius:7px;border:1px solid var(--line-2);
+  background:var(--surface);font-size:12.5px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:border-color .15s,background .15s;
+}
+.page-btn:hover{border-color:var(--ink)}
+.page-btn.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.page-btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* ============================================================
+   PRODUCT DETAIL
+   ============================================================ */
+.detail-layout{display:grid;grid-template-columns:1fr 380px;gap:56px;align-items:start;padding-top:8px}
+.detail-head{display:flex;gap:20px;align-items:flex-start;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.detail-head h1{font-size:28px;letter-spacing:-.032em;margin-bottom:6px}
+.detail-head .tagline{color:var(--muted);font-size:13.5px}
+.detail-meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--muted);align-items:center}
+.detail-meta b{color:var(--ink);font-weight:550}
+
+.detail-section{padding:28px 0;border-bottom:1px solid var(--line)}
+.detail-section:last-child{border-bottom:none}
+.detail-section h3{margin-bottom:14px;font-size:15px}
+.detail-section p{font-size:13.5px;color:var(--ink-2);line-height:1.65}
+
+.feature-list{display:grid;gap:10px}
+.feature-list li{
+  display:flex;gap:10px;font-size:13.5px;color:var(--ink-2);
+  align-items:flex-start;line-height:1.5;
+}
+.feature-list svg{color:var(--accent);flex:none;margin-top:2px}
+
+.steps{counter-reset:s;display:grid;gap:14px}
+.steps li{
+  display:grid;grid-template-columns:24px 1fr;gap:12px;
+  font-size:13.5px;color:var(--ink-2);line-height:1.5;counter-increment:s;
+}
+.steps li::before{
+  content:counter(s);width:24px;height:24px;border-radius:50%;border:1px solid var(--line-2);
+  display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--ink);
+  background:var(--surface);font-family:var(--font-display);
+}
+
+.info-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:1px;background:var(--line);border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;
+}
+.info-cell{background:var(--surface);padding:14px 16px}
+.info-cell span{display:block;font-size:11.5px;color:var(--muted);margin-bottom:3px}
+.info-cell b{font-size:13px;font-weight:550;letter-spacing:-.008em}
+
+/* BUY PANEL */
+.buy-panel{
+  border:1px solid var(--line);border-radius:var(--radius-lg);
+  background:var(--surface);position:sticky;top:88px;overflow:hidden;
+  box-shadow:0 1px 3px rgba(0,0,0,.02);
+}
+.buy-head{padding:22px 22px;border-bottom:1px solid var(--line)}
+.buy-head .label{font-size:11.5px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em;font-weight:500}
+.buy-head .amount{
+  font-family:var(--font-display);font-size:26px;font-weight:500;
+  letter-spacing:-.035em;font-variant-numeric:tabular-nums;
+}
+.plan-list{padding:8px;display:grid;gap:2px}
+.plan-opt{
+  display:flex;align-items:center;gap:12px;padding:12px 12px;border-radius:var(--radius-sm);
+  cursor:pointer;border:1px solid transparent;
+  transition:background .15s var(--ease),border-color .15s;
+}
+.plan-opt:hover{background:var(--paper)}
+.plan-opt.selected{background:var(--accent-soft);border-color:var(--accent-border)}
+.plan-radio{
+  width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line-2);
+  flex:none;display:grid;place-items:center;transition:border-color .15s;
+}
+.plan-opt.selected .plan-radio{border-color:var(--accent)}
+.plan-opt.selected .plan-radio::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.plan-info{flex:1;min-width:0}
+.plan-info b{display:block;font-family:var(--font-display);font-size:13px;font-weight:550;letter-spacing:-.01em}
+.plan-info span{font-size:11.5px;color:var(--muted)}
+.plan-price{
+  text-align:right;font-family:var(--font-display);font-size:13px;font-weight:550;
+  font-variant-numeric:tabular-nums;
+}
+.plan-price em{display:block;font-style:normal;font-size:10.5px;color:var(--accent);font-weight:500;margin-top:1px}
+.buy-foot{padding:16px 22px 22px;border-top:1px solid var(--line);display:grid;gap:12px}
+.buy-note{display:flex;gap:8px;font-size:11.5px;color:var(--muted);line-height:1.5}
+.buy-note svg{flex:none;margin-top:1px;opacity:.7}
+
+/* ============================================================
+   CHECKOUT
+   ============================================================ */
+.checkout-layout{display:grid;grid-template-columns:1fr 400px;gap:56px;align-items:start}
+.form-grid{display:grid;gap:20px}
+.field{display:grid;gap:8px}
+.field label{
+  font-size:12.5px;font-weight:500;letter-spacing:-.005em;
+  display:flex;justify-content:space-between;gap:8px;
+}
+.field label span{color:var(--muted);font-weight:400}
+.field input,.field textarea,.field select{
+  height:44px;border:1px solid var(--line-2);border-radius:var(--radius-sm);
+  background:var(--surface);padding:0 14px;font-size:14px;outline:none;width:100%;
+  transition:border-color .15s var(--ease),box-shadow .15s var(--ease);
+}
+.field textarea{height:auto;padding:12px 14px;resize:vertical;min-height:88px}
+.field input::placeholder,.field textarea::placeholder{color:#A0A096}
+.field input:focus,.field textarea:focus,.field select:focus{
+  border-color:var(--ink);box-shadow:0 0 0 3px rgba(17,17,16,.06);
+}
+.field .hint{font-size:11.5px;color:var(--muted)}
+.field .err{font-size:11.5px;color:var(--danger);display:none}
+.field.invalid input{border-color:var(--danger)}
+.field.invalid .err{display:block}
+
+.pay-methods{display:grid;gap:8px}
+.pay-method{
+  display:flex;align-items:center;gap:14px;padding:14px 16px;
+  border:1px solid var(--line-2);border-radius:var(--radius);
+  cursor:pointer;background:var(--surface);
+  transition:border-color .15s,background .15s;
+}
+.pay-method:hover{border-color:var(--ink-2)}
+.pay-method.selected{border-color:var(--accent);background:var(--accent-soft)}
+.pay-method .logo{
+  width:40px;height:28px;border-radius:6px;background:var(--line);
+  display:grid;place-items:center;font-size:9px;font-weight:700;
+  letter-spacing:.04em;color:var(--ink-2);flex:none;
+  font-family:var(--font-display);
+}
+.pay-method b{display:block;font-family:var(--font-display);font-size:13px;font-weight:550}
+.pay-method span{font-size:11.5px;color:var(--muted)}
+.pay-method.disabled{opacity:.5;cursor:not-allowed}
+
+.summary{
+  border:1px solid var(--line);border-radius:var(--radius-lg);
+  background:var(--surface);overflow:hidden;position:sticky;top:88px;
+  box-shadow:0 1px 3px rgba(0,0,0,.02);
+}
+.summary-head{
+  padding:18px 20px;border-bottom:1px solid var(--line);
+  font-family:var(--font-display);font-size:13px;font-weight:550;letter-spacing:-.012em;
+}
+.summary-body{padding:20px;display:grid;gap:16px}
+.summary-item{display:flex;gap:14px;align-items:flex-start}
+.summary-item .info{flex:1;min-width:0}
+.summary-item b{
+  display:block;font-family:var(--font-display);font-size:13px;font-weight:550;letter-spacing:-.012em;
+}
+.summary-item span{font-size:11.5px;color:var(--muted)}
+.summary-item .amt{font-family:var(--font-display);font-size:13px;font-weight:550;font-variant-numeric:tabular-nums}
+.summary-lines{display:grid;gap:10px;padding-top:16px;border-top:1px solid var(--line)}
+.line{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-2)}
+.line.total{
+  font-family:var(--font-display);font-size:15.5px;font-weight:550;color:var(--ink);
+  letter-spacing:-.02em;padding-top:14px;border-top:1px solid var(--line);margin-top:3px;
+}
+.line.discount{color:var(--accent)}
+.promo-row{display:flex;gap:8px}
+.promo-row input{
+  flex:1;height:38px;border:1px solid var(--line-2);border-radius:var(--radius-sm);
+  padding:0 12px;font-size:12.5px;outline:none;background:var(--surface);
+}
+.promo-row input:focus{border-color:var(--ink)}
+.summary-foot{padding:0 20px 20px;display:grid;gap:12px}
+
+/* ============================================================
+   PAYMENT PAGE
+   ============================================================ */
+.payment-wrap{max-width:960px;margin:0 auto}
+.payment-grid{
+  display:grid;grid-template-columns:380px 1fr;gap:32px;
+  align-items:start;margin-top:32px;
+}
+.qr-card{
+  border:1px solid var(--line);border-radius:var(--radius-lg);
+  background:var(--surface);padding:32px 28px;text-align:center;
+}
+.qr-frame{
+  width:236px;height:236px;margin:0 auto;padding:16px;
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:#fff;display:grid;place-items:center;
+}
+.qr-brand{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-bottom:18px;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--ink-2);
+  font-family:var(--font-display);
+}
+.qr-brand .qris-badge{background:var(--ink);color:#fff;border-radius:4px;padding:2px 7px;font-size:10px;letter-spacing:.06em}
+.qr-amount{
+  font-family:var(--font-display);font-size:24px;font-weight:500;
+  letter-spacing:-.032em;margin-top:18px;font-variant-numeric:tabular-nums;
+}
+.qr-sub{font-size:12px;color:var(--muted);margin-top:2px}
+
+.pay-info{
+  display:grid;gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;
+}
+.pay-info .row{
+  background:var(--surface);padding:14px 18px;
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+}
+.pay-info .row span{font-size:12.5px;color:var(--muted)}
+.pay-info .row b{
+  font-size:12.5px;font-weight:550;letter-spacing:-.008em;
+  text-align:right;font-family:var(--font-display);
+}
+.copy-btn{
+  background:none;border:none;cursor:pointer;color:var(--muted);padding:2px;
+  display:inline-flex;transition:color .15s;vertical-align:middle;margin-left:4px;
+}
+.copy-btn:hover{color:var(--ink)}
+
+.instructions{margin-top:24px}
+.instructions h3{margin-bottom:14px;font-size:14px}
+.instructions ol{counter-reset:i;display:grid;gap:12px}
+.instructions li{
+  display:grid;grid-template-columns:22px 1fr;gap:10px;
+  font-size:13px;color:var(--ink-2);line-height:1.55;counter-increment:i;
+}
+.instructions li::before{
+  content:counter(i);font-size:11px;font-weight:600;color:var(--muted);padding-top:2px;
+  font-family:var(--font-display);
+}
+
+.countdown{
+  display:inline-flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums;
+  font-size:13px;font-weight:550;padding:7px 13px;border-radius:8px;
+  background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn-border);
+  font-family:var(--font-display);
+}
+.countdown.expired{background:var(--danger-soft);color:var(--danger);border-color:var(--danger-border)}
+
+.delivery-box{
+  border:1px solid var(--accent-border);background:var(--accent-soft);
+  border-radius:var(--radius-lg);padding:22px;margin-top:24px;
+}
+.delivery-box h3{color:var(--accent);margin-bottom:4px;font-size:14px}
+.delivery-box p{font-size:12.5px;color:#2C5A4B;margin-bottom:16px;line-height:1.55}
+.license-key{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:#fff;border:1px dashed #A9C9BB;border-radius:var(--radius-sm);padding:12px 14px;
+}
+.license-key code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:13.5px;font-weight:600;letter-spacing:.05em;
+}
+
+.status-banner{
+  display:flex;align-items:center;gap:12px;padding:16px 18px;
+  border-radius:var(--radius);font-size:13px;font-weight:450;
+  margin-bottom:28px;letter-spacing:-.005em;
+}
+.status-banner.pending{background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn-border)}
+.status-banner.paid{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-border)}
+.status-banner.expired{background:var(--danger-soft);color:var(--danger);border:1px solid var(--danger-border)}
+
+/* ============================================================
+   TABLES
+   ============================================================ */
+.panel{
+  border:1px solid var(--line);border-radius:var(--radius-lg);
+  background:var(--surface);overflow:hidden;
+}
+.panel-head{
+  padding:18px 20px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.panel-head h3{font-size:13.5px;font-weight:550}
+.table-wrap{overflow-x:auto}
+table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+table.data th{
+  text-align:left;font-weight:500;color:var(--muted);font-size:10.5px;
+  text-transform:uppercase;letter-spacing:.08em;padding:12px 18px;
+  border-bottom:1px solid var(--line);white-space:nowrap;background:var(--paper);
+  font-family:var(--font-display);
+}
+table.data td{padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.data tr:last-child td{border-bottom:none}
+table.data tbody tr{transition:background .12s var(--ease)}
+table.data tbody tr:hover{background:var(--paper)}
+table.data .t-right{text-align:right}
+table.data .t-mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.01em}
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+.dash-layout{
+  display:grid;grid-template-columns:216px 1fr;gap:48px;
+  align-items:start;padding-top:8px;
+}
+.dash-nav{display:flex;flex-direction:column;gap:1px;position:sticky;top:88px}
+.dash-nav button{
+  display:flex;align-items:center;gap:10px;padding:9px 12px;
+  border-radius:var(--radius-sm);border:none;background:none;cursor:pointer;
+  font-size:13px;color:var(--ink-2);text-align:left;font-weight:450;
+  font-family:var(--font-body);
+  transition:background .15s var(--ease),color .15s var(--ease);
+}
+.dash-nav button:hover{background:var(--line);color:var(--ink)}
+.dash-nav button.active{background:var(--ink);color:var(--paper);font-weight:500}
+.dash-nav button svg{flex:none;opacity:.7}
+.dash-nav button.active svg{opacity:1}
+.dash-nav .sep{height:1px;background:var(--line);margin:8px 4px}
+
+.stat-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--line);border-radius:var(--radius-lg);
+  background:var(--surface);overflow:hidden;
+}
+.stat-cell{padding:20px 22px;border-right:1px solid var(--line)}
+.stat-cell:last-child{border-right:none}
+.stat-cell span{font-size:11.5px;color:var(--muted);display:block;margin-bottom:6px}
+.stat-cell b{
+  font-family:var(--font-display);font-size:22px;font-weight:500;
+  letter-spacing:-.035em;font-variant-numeric:tabular-nums;
+}
+.stat-cell em{font-style:normal;font-size:11.5px;color:var(--accent);display:block;margin-top:2px}
+
+.empty{
+  padding:64px 24px;text-align:center;
+  border:1px dashed var(--line-2);border-radius:var(--radius-lg);
+  background:var(--surface);
+}
+.empty-icon{
+  width:48px;height:48px;border-radius:12px;background:var(--paper);
+  border:1px solid var(--line);display:grid;place-items:center;
+  margin:0 auto 20px;color:var(--muted);
+}
+.empty b{display:block;font-family:var(--font-display);font-size:15px;font-weight:550;margin-bottom:6px}
+.empty p{
+  font-size:13px;color:var(--muted);margin-bottom:20px;
+  max-width:40ch;margin-left:auto;margin-right:auto;line-height:1.55;
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+#toast-wrap{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+  z-index:200;display:grid;gap:8px;width:max-content;max-width:calc(100vw - 48px);
+}
+.toast{
+  display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--paper);
+  padding:12px 18px;border-radius:var(--radius);font-size:13px;font-weight:450;
+  animation:toastIn .25s var(--ease);letter-spacing:-.005em;
+  box-shadow:0 8px 32px rgba(0,0,0,.18),0 2px 8px rgba(0,0,0,.08);
+  font-family:var(--font-body);
+}
+.toast svg{flex:none}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer{border-top:1px solid var(--line);margin-top:88px;padding:64px 0 40px;background:var(--paper)}
+.footer-grid{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:48px;padding-bottom:40px}
+.footer-brand p{font-size:12.5px;color:var(--muted);margin-top:14px;max-width:34ch;line-height:1.6}
+.footer-col h4{
+  font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;
+  color:var(--muted);font-weight:600;margin-bottom:16px;font-family:var(--font-display);
+}
+.footer-col a{display:block;font-size:13px;color:var(--ink-2);padding:5px 0;transition:color .15s}
+.footer-col a:hover{color:var(--ink)}
+.footer-bottom{
+  border-top:1px solid var(--line);padding-top:24px;
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:12px;color:var(--muted);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:1040px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero-stats{
+    border-left:none;border-top:1px solid var(--line);
+    padding-left:0;padding-top:24px;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+  }
+  .hero-stat{border-bottom:none;padding:0}
+  .detail-layout,.checkout-layout{grid-template-columns:1fr;gap:36px}
+  .buy-panel,.summary{position:static}
+  .dash-layout{grid-template-columns:1fr;gap:28px}
+  .dash-nav{
+    position:static;display:flex;flex-direction:row;overflow-x:auto;
+    gap:4px;padding-bottom:4px;
+  }
+  .dash-nav .sep{display:none}
+  .dash-nav button{white-space:nowrap;flex:none}
+  .payment-grid{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .stat-cell:nth-child(2){border-right:none}
+  .stat-cell:nth-child(1),.stat-cell:nth-child(2){border-bottom:1px solid var(--line)}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+}
+
+@media (max-width:860px){
+  .nav,.header-search{display:none}
+  .mobile-toggle{display:inline-flex}
+  .header-actions .btn-ghost{display:none}
+  .section{padding:64px 0}
+  .featured-grid{grid-template-columns:1fr}
+  .featured-item{border-right:none;border-bottom:1px solid var(--line)}
+  .featured-item:last-child{border-bottom:none}
+  .trust{grid-template-columns:repeat(2,1fr)}
+  .trust-item:nth-child(2){border-right:none}
+  .trust-item:nth-child(1),.trust-item:nth-child(2){border-bottom:1px solid var(--line)}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .cat-item:nth-child(2n){border-right:none}
+  .recent-grid{grid-template-columns:repeat(2,1fr)}
+  .rank-row{grid-template-columns:34px 1fr 100px;gap:14px}
+  .rank-cat,.rank-row .btn{display:none}
+  .app-row{grid-template-columns:44px 1fr;gap:14px;row-gap:12px}
+  .app-row .app-avail,.app-row .app-price,.app-row .app-action{grid-column:2}
+  .app-row .app-price,.app-row .app-action{text-align:left}
+  .cta{flex-direction:column;align-items:flex-start;padding:36px 32px}
+  .detail-head{flex-direction:column}
+}
+
+@media (max-width:560px){
+  .container{padding:0 20px}
+  .hero{padding:64px 0 56px}
+  .hero h1{font-size:clamp(32px,8vw,44px)}
+  .hero-actions .btn{flex:1}
+  .hero-stats{grid-template-columns:1fr;gap:16px}
+  .stat-grid{grid-template-columns:1fr}
+  .stat-cell{border-right:none;border-bottom:1px solid var(--line)}
+  .stat-cell:last-child{border-bottom:none}
+  .info-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:1fr}
+  .recent-grid{grid-template-columns:1fr}
+  .qr-card{padding:24px 20px}
+  .qr-frame{width:210px;height:210px}
+  .section{padding:56px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="container">
+    <div class="header-inner">
+      <a class="brand" href="#/">
+        <span class="brand-mark">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 21V10a7 7 0 0 1 14 0v11"/>
+          </svg>
+        </span>
+        <span class="brand-name">Arka<span>store</span></span>
+      </a>
+
+      <nav class="nav" id="mainNav">
+        <a href="#/katalog" data-nav="katalog">Katalog</a>
+        <a href="#/katalog?cat=ai" data-nav="kategori">Kategori</a>
+        <a href="#/riwayat" data-nav="riwayat">Riwayat</a>
+        <a href="#/akun" data-nav="akun">Akun</a>
+      </nav>
+
+      <div class="header-search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="headerSearch" placeholder="Cari aplikasi…" aria-label="Cari aplikasi" />
+      </div>
+
+      <div class="header-actions">
+        <a href="#/akun" class="btn btn-ghost btn-sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+          Masuk
+        </a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Buka menu">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#/katalog">Katalog aplikasi</a>
+    <a href="#/katalog?cat=ai">Kategori</a>
+    <a href="#/riwayat">Riwayat pesanan</a>
+    <a href="#/akun">Dashboard akun</a>
+    <a href="#/admin">Admin panel</a>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#/">
+          <span class="brand-mark">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 21V10a7 7 0 0 1 14 0v11"/>
+            </svg>
+          </span>
+          <span class="brand-name">Arka<span>store</span></span>
+        </a>
+        <p>Toko aplikasi premium dan produk digital dengan lisensi terverifikasi, pengiriman otomatis, dan dukungan pelanggan.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Produk</h4>
+        <a href="#/katalog">Semua aplikasi</a>
+        <a href="#/katalog?cat=design">Design</a>
+        <a href="#/katalog?cat=ai">AI Tools</a>
+        <a href="#/katalog?cat=productivity">Productivity</a>
+      </div>
+      <div class="footer-col">
+        <h4>Bantuan</h4>
+        <a href="#/akun">Pusat bantuan</a>
+        <a href="#/riwayat">Lacak pesanan</a>
+        <a href="#/akun">Panduan aktivasi</a>
+        <a href="#/akun">Hubungi kami</a>
+      </div>
+      <div class="footer-col">
+        <h4>Perusahaan</h4>
+        <a href="#">Tentang Arka</a>
+        <a href="#">Syarat &amp; ketentuan</a>
+        <a href="#">Kebijakan privasi</a>
+        <a href="#/admin">Admin panel</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Arka Store. Seluruh hak cipta dilindungi.</span>
+      <span>Pembayaran diproses melalui QRIS resmi</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast-wrap"></div>
+
+<script>
+/* ============================================================
+   DATA
+   ============================================================ */
+
+const CATEGORIES = [
+  { id:'design',        name:'Design',        desc:'Desain, prototyping, visual' },
+  { id:'productivity',  name:'Productivity',  desc:'Kerja, catatan, kolaborasi' },
+  { id:'ai',            name:'AI Tools',      desc:'Asisten dan generator AI' },
+  { id:'entertainment', name:'Entertainment', desc:'Musik, film, dan hiburan' },
+  { id:'utilities',     name:'Utilities',     desc:'Keamanan dan alat harian' },
+  { id:'video',         name:'Video & Audio', desc:'Editing dan produksi konten' },
+  { id:'education',     name:'Education',     desc:'Belajar bahasa dan keterampilan' },
+  { id:'career',        name:'Career',        desc:'Karier dan profesional' }
+];
+
+const TINTS = {
+  design:'#F1EDE6', productivity:'#EFF2ED', ai:'#EAEFF3', entertainment:'#F5EDEB',
+  utilities:'#EFEFF2', video:'#F4EFE4', education:'#EDF2EF', career:'#F1EEF3'
+};
+
+function tiers(base){
+  return [
+    { id:'1m',  name:'1 Bulan',  duration:'30 hari akses',  price: base },
+    { id:'6m',  name:'6 Bulan',  duration:'180 hari akses', price: Math.round(base*5.2/1000)*1000 },
+    { id:'12m', name:'12 Bulan', duration:'365 hari akses', price: Math.round(base*9.2/1000)*1000 }
+  ];
+}
+
+const APPS = [
+  {
+    id:'figma', slug:'figma-professional', name:'Figma Professional', mark:'Fg', category:'design',
+    tagline:'Kolaborasi desain real-time dengan fitur profesional.',
+    description:'Figma Professional membuka seluruh kebutuhan tim desain modern: file tanpa batas, version history panjang, shared libraries, dan Dev Mode. Cocok untuk desainer produk, tim UI/UX, maupun freelancer yang bekerja dengan banyak klien sekaligus.',
+    highlights:['File Figma & FigJam tanpa batas','Version history hingga 30 hari','Shared libraries dan team project','Akses Dev Mode dan prototyping lanjutan'],
+    popular:true, featured:true, sold:1284, rating:4.9, status:'available', delivery:'instant',
+    licenseType:'Akses akun — undangan ke email pembeli',
+    compat:'Web browser, macOS, Windows',
+    activation:['Selesaikan pembelian dan pembayaran','Terima email berisi tautan undangan tim','Buka tautan dan masuk dengan email pembeli','Akses Professional aktif otomatis dalam ±2 menit'],
+    terms:['Akses berlaku sesuai paket yang dipilih','Satu akun untuk satu pengguna','Tidak untuk dijual kembali','Garansi penuh selama masa aktif'],
+    plans: tiers(45000)
+  },
+  {
+    id:'adobecc', slug:'adobe-creative-cloud', name:'Adobe Creative Cloud', mark:'Ac', category:'design',
+    tagline:'Seluruh aplikasi Adobe dalam satu langganan.',
+    description:'Akses penuh ke Photoshop, Illustrator, Premiere Pro, After Effects, dan 20+ aplikasi Adobe lainnya, lengkap dengan 100GB cloud storage. Ideal untuk desainer, editor, dan studio kreatif yang membutuhkan ekosistem lengkap.',
+    highlights:['20+ aplikasi Adobe lengkap','100GB cloud storage','Adobe Fonts dan Stock dasar','Sinkronisasi antar perangkat'],
+    popular:true, featured:true, sold:962, rating:4.8, status:'available', delivery:'instant',
+    licenseType:'Akses akun (email pembeli)',
+    compat:'macOS, Windows, iOS, Android',
+    activation:['Selesaikan pembelian','Terima kredensial akses melalui email','Masuk ke akun Adobe yang diberikan','Ubah kata sandi pada login pertama'],
+    terms:['Satu akun untuk satu pengguna','Dilarang mengubah email akun','Garansi penuh selama masa aktif'],
+    plans: tiers(85000)
+  },
+  {
+    id:'canva', slug:'canva-pro', name:'Canva Pro', mark:'Cv', category:'design',
+    tagline:'Desain cepat dengan aset premium tanpa batas.',
+    description:'Canva Pro membuka 100 juta+ aset premium, template eksklusif, Brand Kit, dan Background Remover. Cocok untuk pemilik bisnis, social media specialist, dan tim marketing yang butuh produksi konten cepat.',
+    highlights:['100 juta+ aset premium','Brand Kit dan Magic Resize','Background remover','Kolaborasi tim hingga 5 anggota'],
+    popular:false, featured:true, sold:2140, rating:4.9, status:'available', delivery:'instant',
+    licenseType:'Akses akun — invite tim',
+    compat:'Web, iOS, Android, desktop app',
+    activation:['Selesaikan pembelian','Terima tautan undangan tim','Buka tautan dengan email pembeli','Pro aktif dalam ±2 menit'],
+    terms:['Akses sesuai paket','Satu akun satu pengguna','Garansi penuh selama aktif'],
+    plans: tiers(25000)
+  },
+  {
+    id:'notion', slug:'notion-plus', name:'Notion Plus', mark:'No', category:'productivity',
+    tagline:'Workspace fleksibel dengan kolaborasi tanpa batas.',
+    description:'Notion Plus memberi file dan blok tanpa batas, riwayat versi 30 hari, akses tamu tanpa limit, serta fitur database lanjutan. Sangat cocok untuk tim kecil yang mengelola proyek, dokumentasi, dan knowledge base.',
+    highlights:['File & blok tanpa batas','Version history 30 hari','Guest tanpa batas','Database lanjutan & API'],
+    popular:true, featured:false, sold:1533, rating:4.8, status:'available', delivery:'instant',
+    licenseType:'Akses akun — invite workspace',
+    compat:'Web, macOS, Windows, iOS, Android',
+    activation:['Selesaikan pembelian','Terima tautan undangan workspace','Gabung dengan email pembeli','Plan Plus langsung aktif'],
+    terms:['Satu akun satu pengguna','Tidak untuk dijual kembali','Garansi selama masa aktif'],
+    plans: tiers(39000)
+  },
+  {
+    id:'m365', slug:'microsoft-365', name:'Microsoft 365', mark:'M3', category:'productivity',
+    tagline:'Office lengkap plus 1TB OneDrive.',
+    description:'Word, Excel, PowerPoint, Outlook, dan OneNote versi desktop lengkap dengan penyimpanan OneDrive 1TB. Standar produktivitas untuk profesional dan pelajar.',
+    highlights:['Aplikasi Office versi desktop','1TB OneDrive','Akses di 5 perangkat','Update versi terbaru'],
+    popular:true, featured:false, sold:1187, rating:4.7, status:'available', delivery:'instant',
+    licenseType:'Akun pribadi (kredensial dikirim)',
+    compat:'Windows, macOS, iOS, Android',
+    activation:['Selesaikan pembelian','Terima kredensial akun','Login di office.com','Ubah kata sandi saat pertama masuk'],
+    terms:['Satu akun satu pengguna','Dilarang mengubah email akun','Garansi penuh selama masa aktif'],
+    plans: tiers(65000)
+  },
+  {
+    id:'chatgpt', slug:'chatgpt-plus', name:'ChatGPT Plus', mark:'Gp', category:'ai',
+    tagline:'Akses GPT terbaru dengan prioritas dan fitur lanjutan.',
+    description:'ChatGPT Plus memberi akses prioritas ke model terbaru, kemampuan analisis data, pembuatan gambar, serta mode suara lanjutan. Ideal untuk profesional yang mengandalkan AI setiap hari.',
+    highlights:['Akses prioritas model terbaru','Analisis data & file upload','Image generation','Akses fitur eksperimental'],
+    popular:true, featured:true, sold:2871, rating:4.9, status:'available', delivery:'instant',
+    licenseType:'Akses akun (kredensial dikirim)',
+    compat:'Web, iOS, Android, desktop',
+    activation:['Selesaikan pembelian','Terima kredensial akun melalui email','Login di chatgpt.com','Ubah kata sandi saat pertama masuk'],
+    terms:['Satu akun satu pengguna','Dilarang mengubah email & kata sandi ke pihak ketiga','Garansi penuh selama aktif'],
+    plans: tiers(69000)
+  },
+  {
+    id:'perplexity', slug:'perplexity-pro', name:'Perplexity Pro', mark:'Px', category:'ai',
+    tagline:'Mesin pencari AI dengan sumber terverifikasi.',
+    description:'Perplexity Pro menyediakan pencarian tanpa batas dengan model-model terbaik, analisis dokumen, dan sitasi sumber yang jelas. Alat riset yang efisien untuk peneliti, penulis, dan analis.',
+    highlights:['Pencarian Pro tanpa batas','Pilihan model AI terbaik','Upload dan analisis dokumen','Sitasi sumber otomatis'],
+    popular:false, featured:false, sold:642, rating:4.7, status:'limited', delivery:'instant',
+    licenseType:'Akses akun (kredensial dikirim)',
+    compat:'Web, iOS, Android',
+    activation:['Selesaikan pembelian','Terima kredensial akun','Login di perplexity.ai','Ubah kata sandi saat pertama masuk'],
+    terms:['Satu akun satu pengguna','Kuota stok terbatas','Garansi selama masa aktif'],
+    plans: tiers(55000)
+  },
+  {
+    id:'midjourney', slug:'midjourney-standard', name:'Midjourney', mark:'Mj', category:'ai',
+    tagline:'Generator gambar AI dengan kualitas sinematik.',
+    description:'Paket Standard memberi 15 jam fast GPU per bulan, akses galeri member, dan mode relax tanpa batas. Cocok untuk ilustrator, desainer konsep, dan kreator konten visual.',
+    highlights:['15 jam Fast GPU per bulan','Unlimited Relax mode','Akses galeri member','Commercial usage rights'],
+    popular:false, featured:false, sold:487, rating:4.8, status:'available', delivery:'manual',
+    licenseType:'Akses akun — proses manual',
+    compat:'Web, Discord',
+    activation:['Selesaikan pembelian','Pesanan masuk ke tahap pemrosesan','Tim mengirim kredensial via email maks. 1×24 jam','Login dan mulai membuat'],
+    terms:['Pemrosesan manual maksimal 1×24 jam','Satu akun satu pengguna','Garansi selama masa aktif'],
+    plans: tiers(95000)
+  },
+  {
+    id:'spotify', slug:'spotify-premium', name:'Spotify Premium', mark:'Sp', category:'entertainment',
+    tagline:'Musik tanpa iklan dengan kualitas audio tinggi.',
+    description:'Streaming musik tanpa iklan, unduh offline, lompat lagu tanpa batas, dan kualitas audio hingga Very High. Bisa digunakan di berbagai perangkat.',
+    highlights:['Tanpa iklan','Download offline','Kualitas audio hingga 320kbps','Bisa dipakai di banyak perangkat'],
+    popular:true, featured:false, sold:3402, rating:4.9, status:'available', delivery:'instant',
+    licenseType:'Aktivasi langganan pada akun sendiri',
+    compat:'iOS, Android, Desktop, Web',
+    activation:['Selesaikan pembelian','Kirim email akun Spotify aktif','Tim mengaktifkan langganan','Cek email konfirmasi dari Spotify'],
+    terms:['Gunakan akun Spotify yang sudah ada','Tidak untuk akun baru','Garansi penuh selama aktif'],
+    plans: tiers(29000)
+  },
+  {
+    id:'youtube', slug:'youtube-premium', name:'YouTube Premium', mark:'Yt', category:'entertainment',
+    tagline:'Video tanpa iklan plus YouTube Music.',
+    description:'Nikmati YouTube tanpa iklan, background play, download offline, dan akses penuh YouTube Music Premium dalam satu langganan.',
+    highlights:['Tanpa iklan di semua video','Background & picture-in-picture','Download offline','Termasuk YouTube Music Premium'],
+    popular:true, featured:false, sold:1876, rating:4.8, status:'available', delivery:'instant',
+    licenseType:'Aktivasi langganan pada akun sendiri',
+    compat:'iOS, Android, Smart TV, Web',
+    activation:['Selesaikan pembelian','Kirim email akun Google aktif','Tim mengaktifkan langganan','Cek konfirmasi di akun Google'],
+    terms:['Gunakan akun Google yang sudah ada','Tidak menerima akun baru','Garansi penuh selama aktif'],
+    plans: tiers(35000)
+  },
+  {
+    id:'grammarly', slug:'grammarly-premium', name:'Grammarly Premium', mark:'Gr', category:'utilities',
+    tagline:'Penyempurnaan tulisan dengan saran tingkat lanjut.',
+    description:'Grammarly Premium memeriksa tata bahasa, nada, kejelasan, dan plagiarisme secara real-time di browser dan aplikasi. Membantu menulis lebih profesional dalam bahasa Inggris.',
+    highlights:['Pemeriksaan tata bahasa lanjutan','Saran nada dan kejelasan','Deteksi plagiarisme','Integrasi browser & desktop'],
+    popular:false, featured:false, sold:741, rating:4.6, status:'available', delivery:'instant',
+    licenseType:'Akses akun (kredensial dikirim)',
+    compat:'Chrome, Edge, Safari, Word, Desktop',
+    activation:['Selesaikan pembelian','Terima kredensial akun','Login di grammarly.com','Ubah kata sandi saat pertama masuk'],
+    terms:['Satu akun satu pengguna','Garansi selama masa aktif'],
+    plans: tiers(42000)
+  },
+  {
+    id:'nordvpn', slug:'nordvpn-plus', name:'NordVPN Plus', mark:'Nv', category:'utilities',
+    tagline:'Koneksi privat dengan kecepatan tinggi.',
+    description:'Lindungi koneksi internet dengan enkripsi tingkat lanjut, 6000+ server di 110 negara, serta perlindungan terhadap malware dan iklan. Cocok untuk pengguna yang peduli privasi.',
+    highlights:['6000+ server global','Enkripsi AES-256','Perlindungan malware & iklan','Hingga 6 perangkat bersamaan'],
+    popular:false, featured:false, sold:598, rating:4.7, status:'available', delivery:'instant',
+    licenseType:'Akses akun (kredensial dikirim)',
+    compat:'Windows, macOS, Android, iOS, Linux',
+    activation:['Selesaikan pembelian','Terima kredensial akun','Login di aplikasi NordVPN','Ubah kata sandi saat pertama masuk'],
+    terms:['Satu akun untuk satu pengguna','Maksimal 6 perangkat','Garansi selama masa aktif'],
+    plans: tiers(48000)
+  },
+  {
+    id:'capcut', slug:'capcut-pro', name:'CapCut Pro', mark:'Cc', category:'video',
+    tagline:'Editing video profesional dengan aset premium.',
+    description:'CapCut Pro membuka semua efek, transisi, template, dan fitur ekspor berkualitas tinggi tanpa watermark. Ideal untuk content creator yang memproduksi video setiap hari.',
+    highlights:['Ekspor tanpa watermark','Semua efek & transisi premium','Template eksklusif','Penyimpanan cloud tambahan'],
+    popular:true, featured:false, sold:1104, rating:4.7, status:'available', delivery:'instant',
+    licenseType:'Aktivasi langganan pada akun sendiri',
+    compat:'iOS, Android, Windows, macOS',
+    activation:['Selesaikan pembelian','Kirim email akun CapCut aktif','Tim mengaktifkan langganan','Cek status Pro di aplikasi'],
+    terms:['Gunakan akun CapCut yang sudah ada','Tidak menerima akun baru','Garansi penuh selama aktif'],
+    plans: tiers(33000)
+  },
+  {
+    id:'duolingo', slug:'duolingo-super', name:'Duolingo Super', mark:'Du', category:'education',
+    tagline:'Belajar bahasa tanpa batas tanpa iklan.',
+    description:'Duolingo Super menghilangkan iklan, memberi nyawa tanpa batas, dan akses latihan personal. Cara paling konsisten untuk membangun kebiasaan belajar bahasa.',
+    highlights:['Tanpa iklan','Nyawa tanpa batas','Latihan personal harian','Akses semua materi'],
+    popular:false, featured:false, sold:412, rating:4.6, status:'available', delivery:'instant',
+    licenseType:'Aktivasi langganan pada akun sendiri',
+    compat:'iOS, Android, Web',
+    activation:['Selesaikan pembelian','Kirim email akun Duolingo aktif','Tim mengaktifkan langganan','Cek status Super di aplikasi'],
+    terms:['Gunakan akun Duolingo yang sudah ada','Garansi selama masa aktif'],
+    plans: tiers(27000)
+  },
+  {
+    id:'linkedin', slug:'linkedin-premium', name:'LinkedIn Premium', mark:'Li', category:'career',
+    tagline:'Wawasan karier dan akses profil lebih luas.',
+    description:'LinkedIn Premium memberi akses InMail, wawasan siapa yang melihat profil, alat analisis lamaran, dan kursus LinkedIn Learning. Mendukung pencarian kerja dan pengembangan karier.',
+    highlights:['InMail tanpa batas','Wawasan profil lengkap','LinkedIn Learning','Alat analisis lamaran kerja'],
+    popular:false, featured:false, sold:356, rating:4.5, status:'available', delivery:'instant',
+    licenseType:'Aktivasi langganan pada akun sendiri',
+    compat:'Web, iOS, Android',
+    activation:['Selesaikan pembelian','Kirim email akun LinkedIn aktif','Tim mengaktifkan langganan','Cek status Premium di profil'],
+    terms:['Gunakan akun LinkedIn yang sudah ada','Garansi selama masa aktif'],
+    plans: tiers(58000)
+  }
+];
+
+APPS.forEach((a,i)=>{ a.index = i; a.added = Date.now() - i*86400000; });
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+
+const $  = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+
+const fmt = n => 'Rp ' + Number(n).toLocaleString('id-ID');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const catName = id => (CATEGORIES.find(c => c.id === id) || {}).name || id;
+const appById = id => APPS.find(a => a.id === id);
+const appBySlug = slug => APPS.find(a => a.slug === slug);
+
+function markHTML(app, size = 44){
+  const bg = TINTS[app.category] || '#F2F2EE';
+  return `<span class="mark" style="--s:${size}px;background:${bg}">${esc(app.mark)}</span>`;
+}
+
+function statusPill(status){
+  const map = {
+    available: ['pill-ok', 'Tersedia'],
+    limited:   ['pill-warn', 'Stok terbatas'],
+    empty:     ['pill-bad', 'Tidak tersedia']
+  };
+  const [cls, label] = map[status] || map.available;
+  return `<span class="pill ${cls}"><span class="dot"></span>${label}</span>`;
+}
+
+function paymentPill(s){
+  const map = {
+    pending:   ['pill-warn','Pending Payment'],
+    paid:      ['pill-ok','Paid'],
+    expired:   ['pill-bad','Expired'],
+    failed:    ['pill-bad','Failed'],
+    refunded:  ['pill-mute','Refunded']
+  };
+  const [cls,label] = map[s] || map.pending;
+  return `<span class="pill ${cls}"><span class="dot"></span>${label}</span>`;
+}
+
+function fulfillPill(s){
+  const map = {
+    waiting:    ['pill-mute','Menunggu pembayaran'],
+    processing: ['pill-warn','Processing'],
+    completed:  ['pill-ok','Completed']
+  };
+  const [cls,label] = map[s] || map.waiting;
+  return `<span class="pill ${cls}"><span class="dot"></span>${label}</span>`;
+}
+
+function toast(msg, kind = 'default'){
+  const wrap = $('#toast-wrap');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  const icon = kind === 'ok'
+    ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+    : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>';
+  el.innerHTML = icon + '<span>' + esc(msg) + '</span>';
+  wrap.appendChild(el);
+  setTimeout(() => {
+    el.style.transition = 'opacity .2s, transform .2s';
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(6px)';
+    setTimeout(() => el.remove(), 220);
+  }, 2600);
+}
+
+function copyText(text){
+  navigator.clipboard?.writeText(text).then(
+    () => toast('Disalin ke clipboard', 'ok'),
+    () => toast('Gagal menyalin')
+  );
+}
+
+function qrSVG(seed, size = 200){
+  const n = 25, cell = size / n;
+  let h = 2166136261;
+  for (let i = 0; i < seed.length; i++){ h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); }
+  const rand = () => { h ^= h << 13; h >>>= 0; h ^= h >> 17; h ^= h << 5; h >>>= 0; return h / 4294967296; };
+  const inFinder = (x, y) => (x < 7 && y < 7) || (x >= n - 7 && y < 7) || (x < 7 && y >= n - 7);
+  let rects = '';
+  for (let y = 0; y < n; y++){
+    for (let x = 0; x < n; x++){
+      if (inFinder(x, y)) continue;
+      if (rand() > 0.54) rects += `<rect x="${(x*cell).toFixed(2)}" y="${(y*cell).toFixed(2)}" width="${cell.toFixed(2)}" height="${cell.toFixed(2)}"/>`;
+    }
+  }
+  const finder = (x, y) =>
+    `<rect x="${(x*cell + cell/2).toFixed(2)}" y="${(y*cell + cell/2).toFixed(2)}" width="${(6*cell).toFixed(2)}" height="${(6*cell).toFixed(2)}" fill="none" stroke="#111110" stroke-width="${cell.toFixed(2)}"/>` +
+    `<rect x="${((x+2)*cell).toFixed(2)}" y="${((y+2)*cell).toFixed(2)}" width="${(3*cell).toFixed(2)}" height="${(3*cell).toFixed(2)}"/>`;
+  return `<svg viewBox="0 0 ${size} ${size}" width="100%" height="100%" fill="#111110" shape-rendering="crispEdges" role="img" aria-label="Kode QRIS pembayaran">${rects}${finder(0,0)}${finder(n-7,0)}${finder(0,n-7)}</svg>`;
+}
+
+/* ============================================================
+   STATE
+   ============================================================ */
+
+const STORAGE_KEY = 'arka.orders.v1';
+
+const SEED_ORDERS = [
+  {
+    orderId:'ARK-2509-8821', createdAt: Date.now() - 86400000*6,
+    items:[{ appId:'notion', planId:'12m', name:'Notion Plus', plan:'12 Bulan', price:359000 }],
+    subtotal:359000, discount:0, total:359000,
+    paymentStatus:'paid', fulfillmentStatus:'completed', method:'QRIS',
+    license:{ key:'ARK-7F2K-91QX-4M8B-2Z0D', activatedAt: Date.now() - 86400000*6, expiresAt: Date.now() + 86400000*359 }
+  },
+  {
+    orderId:'ARK-2510-9144', createdAt: Date.now() - 86400000*2,
+    items:[{ appId:'spotify', planId:'1m', name:'Spotify Premium', plan:'1 Bulan', price:29000 }],
+    subtotal:29000, discount:5000, total:24000,
+    paymentStatus:'paid', fulfillmentStatus:'completed', method:'QRIS',
+    license:{ key:'ARK-3H8L-55RT-9WQ1-6XCP', activatedAt: Date.now() - 86400000*2, expiresAt: Date.now() + 86400000*28 }
+  }
+];
+
+const state = {
+  draft: null,
+  current: null,
+  orders: loadOrders(),
+  filters: { q:'', cat:'all', price:'all', sort:'popular', page:1 },
+  coupon: null,
+  adminTab: 'overview',
+  accountTab: 'overview',
+  payTimer: null,
+  pollTimer: null
+};
+
+function loadOrders(){
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const list = JSON.parse(raw);
+      if (Array.isArray(list) && list.length) return list;
+    }
+  } catch(e){}
+  return JSON.parse(JSON.stringify(SEED_ORDERS));
+}
+
+function saveOrders(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.orders)); } catch(e){}
+}
+
+/* ============================================================
+   ROUTER
+   ============================================================ */
+
+function parseHash(){
+  const raw = location.hash.slice(1) || '/';
+  const [path, qs] = raw.split('?');
+  return { path, params: new URLSearchParams(qs || '') };
+}
+
+function navigate(hash){ location.hash = hash; }
+
+function render(){
+  clearTimers();
+  const { path, params } = parseHash();
+  const app = $('#app');
+  let html = '';
+
+  if (path === '/' || path === ''){
+    html = renderHome();
+  } else if (path === '/katalog'){
+    if (params.get('cat')) state.filters.cat = params.get('cat');
+    if (params.get('q') !== null) state.filters.q = params.get('q') || '';
+    state.filters.page = 1;
+    html = renderCatalog();
+  } else if (path.startsWith('/app/')){
+    const a = appBySlug(path.replace('/app/',''));
+    html = a ? renderProduct(a) : renderNotFound();
+  } else if (path === '/checkout'){
+    html = state.draft ? renderCheckout() : renderEmptyDraft();
+  } else if (path === '/pembayaran'){
+    html = state.current ? renderPayment() : renderEmptyDraft();
+  } else if (path === '/riwayat'){
+    html = renderHistory();
+  } else if (path === '/akun'){
+    html = renderAccount();
+  } else if (path === '/admin'){
+    html = renderAdmin();
+  } else {
+    html = renderNotFound();
+  }
+
+  app.innerHTML = html;
+  window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  syncNav(path);
+  afterRender(path);
+}
+
+function syncNav(path){
+  $$('#mainNav a').forEach(a => a.classList.remove('active'));
+  const map = { '/katalog':'katalog', '/riwayat':'riwayat', '/akun':'akun' };
+  if (map[path]) {
+    const el = $(`#mainNav a[data-nav="${map[path]}"]`);
+    if (el) el.classList.add('active');
+  }
+}
+
+function clearTimers(){
+  if (state.payTimer) { clearInterval(state.payTimer); state.payTimer = null; }
+  if (state.pollTimer) { clearInterval(state.pollTimer); state.pollTimer = null; }
+}
+
+/* ============================================================
+   VIEW — HOME
+   ============================================================ */
+
+function renderHome(){
+  const featured = APPS.filter(a => a.featured).slice(0,3);
+  const best = [...APPS].sort((a,b) => b.sold - a.sold).slice(0,5);
+  const recent = [...APPS].sort((a,b) => b.added - a.added).slice(0,4);
+
+  return `
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-main">
+          <p class="hero-eyebrow">Premium application store</p>
+          <h1>Premium apps,<br>made accessible.</h1>
+          <p class="lead">Temukan berbagai aplikasi premium pilihan dengan proses pembelian yang mudah, cepat, dan praktis. Lisensi jelas, pengiriman otomatis, dan dukungan setelah pembelian.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#/katalog">Jelajahi katalog</a>
+            <a class="btn btn-ghost" href="#/katalog?cat=ai">Lihat kategori AI</a>
+          </div>
+        </div>
+        <aside class="hero-stats">
+          <div class="hero-stat"><b>12.400+</b><span>Pesanan berhasil diproses</span></div>
+          <div class="hero-stat"><b>4,9 / 5</b><span>Rata-rata penilaian pembeli</span></div>
+          <div class="hero-stat"><b>± 2 menit</b><span>Rata-rata waktu pengiriman</span></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="container trust-wrap" style="padding-top:32px">
+    <div class="trust">
+      <div class="trust-item">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.4-3 8.2-7 9-4-.8-7-4.6-7-9V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg>
+        <div><b>Lisensi terverifikasi</b><span>Setiap produk melalui pemeriksaan</span></div>
+      </div>
+      <div class="trust-item">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+        <div><b>Pengiriman otomatis</b><span>Akses dikirim setelah pembayaran</span></div>
+      </div>
+      <div class="trust-item">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        <div><b>Pembayaran QRIS</b><span>Transfer dari bank atau e-wallet</span></div>
+      </div>
+      <div class="trust-item">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <div><b>Dukungan responsif</b><span>Bantuan aktivasi hingga selesai</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section container">
+    <header class="section-head">
+      <div>
+        <p class="eyebrow">Pilihan editor</p>
+        <h2 style="margin-top:10px">Aplikasi unggulan</h2>
+        <p>Tiga aplikasi yang paling sering direkomendasikan untuk produktivitas dan kreativitas harian.</p>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="#/katalog">Lihat semua</a>
+    </header>
+    <div class="featured-grid">
+      ${featured.map(a => {
+        const min = Math.min(...a.plans.map(p => p.price));
+        return `
+        <a class="featured-item" href="#/app/${a.slug}">
+          ${markHTML(a, 48)}
+          <div>
+            <h3>${esc(a.name)}</h3>
+            <p>${esc(a.tagline)}</p>
+          </div>
+          <div class="featured-foot">
+            <span class="price">${fmt(min)}<small> / mulai</small></span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </div>
+        </a>`;
+      }).join('')}
+    </div>
+  </section>
+
+  <section class="section container">
+    <header class="section-head">
+      <div>
+        <p class="eyebrow">Jelajahi</p>
+        <h2 style="margin-top:10px">Kategori aplikasi</h2>
+      </div>
+      <span class="small">${APPS.length} aplikasi tersedia</span>
+    </header>
+    <div class="cat-grid">
+      ${CATEGORIES.map(c => {
+        const count = APPS.filter(a => a.category === c.id).length;
+        return `
+        <a class="cat-item" href="#/katalog?cat=${c.id}">
+          <div><b>${esc(c.name)}</b><span>${count} aplikasi</span></div>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        </a>`;
+      }).join('')}
+    </div>
+  </section>
+
+  <section class="section container">
+    <header class="section-head">
+      <div>
+        <p class="eyebrow">Terlaris</p>
+        <h2 style="margin-top:10px">Paling banyak dibeli</h2>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="#/katalog?sort=popular">Urutkan berdasarkan popularitas</a>
+    </header>
+    <div class="rank-list">
+      ${best.map((a,i) => `
+        <div class="rank-row">
+          <span class="rank-num">${String(i+1).padStart(2,'0')}</span>
+          <div class="rank-name">
+            ${markHTML(a, 36)}
+            <div style="min-width:0">
+              <b>${esc(a.name)}</b>
+              <span>${a.sold.toLocaleString('id-ID')} terjual · ★ ${a.rating}</span>
+            </div>
+          </div>
+          <span class="rank-cat">${esc(catName(a.category))}</span>
+          <span class="rank-price">${fmt(Math.min(...a.plans.map(p=>p.price)))}</span>
+          <a class="btn btn-ghost btn-sm" href="#/app/${a.slug}">Detail</a>
+        </div>
+      `).join('')}
+    </div>
+  </section>
+
+  <section class="section container">
+    <header class="section-head">
+      <div>
+        <p class="eyebrow">Baru masuk</p>
+        <h2 style="margin-top:10px">Baru ditambahkan</h2>
+      </div>
+    </header>
+    <div class="recent-grid">
+      ${recent.map(a => `
+        <a class="recent-item" href="#/app/${a.slug}">
+          ${markHTML(a, 38)}
+          <div>
+            <b>${esc(a.name)}</b>
+            <span>${esc(catName(a.category))} · ${fmt(Math.min(...a.plans.map(p=>p.price)))}</span>
+          </div>
+        </a>
+      `).join('')}
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="cta">
+      <div>
+        <h2>Butuh bantuan memilih aplikasi?</h2>
+        <p>Tim kami membantu mencocokkan kebutuhan Anda dengan paket yang paling efisien — tanpa biaya konsultasi.</p>
+      </div>
+      <a class="btn btn-primary" href="#/akun">Hubungi dukungan</a>
+    </div>
+  </section>
+  `;
+}
+
+/* ============================================================
+   VIEW — CATALOG
+   ============================================================ */
+
+function filteredApps(){
+  const { q, cat, price, sort } = state.filters;
+  let list = APPS.slice();
+
+  if (q && q.trim()){
+    const k = q.trim().toLowerCase();
+    list = list.filter(a =>
+      a.name.toLowerCase().includes(k) ||
+      a.tagline.toLowerCase().includes(k) ||
+      catName(a.category).toLowerCase().includes(k)
+    );
+  }
+  if (cat !== 'all') list = list.filter(a => a.category === cat);
+
+  const minPrice = a => Math.min(...a.plans.map(p => p.price));
+  if (price === 'low')  list = list.filter(a => minPrice(a) < 50000);
+  if (price === 'mid')  list = list.filter(a => { const m = minPrice(a); return m >= 50000 && m <= 100000; });
+  if (price === 'high') list = list.filter(a => minPrice(a) > 100000);
+
+  if (sort === 'popular') list.sort((a,b) => b.sold - a.sold);
+  if (sort === 'new')     list.sort((a,b) => b.added - a.added);
+  if (sort === 'low')     list.sort((a,b) => minPrice(a) - minPrice(b));
+  if (sort === 'high')    list.sort((a,b) => minPrice(b) - minPrice(a));
+  if (sort === 'az')      list.sort((a,b) => a.name.localeCompare(b.name));
+
+  return list;
+}
+
+const PER_PAGE = 8;
+
+function renderCatalog(){
+  const list = filteredApps();
+  const totalPages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+  if (state.filters.page > totalPages) state.filters.page = totalPages;
+  const page = state.filters.page;
+  const pageItems = list.slice((page-1)*PER_PAGE, page*PER_PAGE);
+
+  const priceOpts = [
+    ['all','Semua harga'], ['low','Di bawah Rp 50.000'],
+    ['mid','Rp 50.000 – 100.000'], ['high','Di atas Rp 100.000']
+  ];
+  const sortOpts = [
+    ['popular','Paling populer'], ['new','Terbaru'],
+    ['low','Harga terendah'], ['high','Harga tertinggi'], ['az','Nama A–Z']
+  ];
+
+  return `
+  <div class="container page-head">
+    <nav class="breadcrumb">
+      <a href="#/">Beranda</a>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+      <span>Katalog</span>
+    </nav>
+    <div class="page-title">
+      <div>
+        <h1 style="font-size:32px">Katalog aplikasi</h1>
+        <p class="lead" style="margin-top:8px;font-size:14px">${list.length} aplikasi ditemukan${state.filters.q ? ` untuk “${esc(state.filters.q)}”` : ''}.</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="chip-group">
+        <button class="chip ${state.filters.cat==='all'?'active':''}" data-action="filter-cat" data-cat="all">Semua</button>
+        ${CATEGORIES.map(c => `<button class="chip ${state.filters.cat===c.id?'active':''}" data-action="filter-cat" data-cat="${c.id}">${esc(c.name)}</button>`).join('')}
+      </div>
+      <div class="toolbar-right">
+        <select class="select" id="priceFilter" aria-label="Filter harga">
+          ${priceOpts.map(([v,l]) => `<option value="${v}" ${state.filters.price===v?'selected':''}>${l}</option>`).join('')}
+        </select>
+        <select class="select" id="sortFilter" aria-label="Urutkan">
+          ${sortOpts.map(([v,l]) => `<option value="${v}" ${state.filters.sort===v?'selected':''}>${l}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" style="padding-top:8px;padding-bottom:16px">
+    ${pageItems.length ? `
+    <div class="app-list">
+      ${pageItems.map(a => {
+        const min = Math.min(...a.plans.map(p => p.price));
+        return `
+        <div class="app-row">
+          ${markHTML(a, 48)}
+          <div class="app-main">
+            <b>${esc(a.name)}</b>
+            <div class="meta">${esc(catName(a.category))} · ★ ${a.rating} · ${a.sold.toLocaleString('id-ID')} terjual</div>
+            <div class="desc">${esc(a.tagline)}</div>
+          </div>
+          <div class="app-avail">${statusPill(a.status)}</div>
+          <div class="app-price">${fmt(min)}<small>mulai dari</small></div>
+          <div class="app-action" style="text-align:right">
+            <a class="btn btn-ghost btn-sm" href="#/app/${a.slug}">View details</a>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div class="pagination">
+      <span class="small">Menampilkan ${(page-1)*PER_PAGE+1}–${Math.min(page*PER_PAGE, list.length)} dari ${list.length} aplikasi</span>
+      <div class="page-btns">
+        <button class="page-btn" data-action="page" data-page="${page-1}" ${page===1?'disabled':''}>‹</button>
+        ${Array.from({length: totalPages}, (_,i) => `
+          <button class="page-btn ${page===i+1?'active':''}" data-action="page" data-page="${i+1}">${i+1}</button>
+        `).join('')}
+        <button class="page-btn" data-action="page" data-page="${page+1}" ${page===totalPages?'disabled':''}>›</button>
+      </div>
+    </div>
+    ` : `
+    <div class="empty" style="margin-top:24px">
+      <b>Tidak ada aplikasi yang cocok</b>
+      <p>Coba ubah kata kunci atau reset filter untuk melihat seluruh katalog.</p>
+      <button class="btn btn-ghost btn-sm" data-action="reset-filter">Reset filter</button>
+    </div>
+    `}
+  </div>
+  `;
+}
+
+/* ============================================================
+   VIEW — PRODUCT DETAIL
+   ============================================================ */
+
+function renderProduct(a){
+  const selected = state.draft && state.draft.appId === a.id
+    ? a.plans.find(p => p.id === state.draft.planId) || a.plans[0]
+    : a.plans[0];
+
+  return `
+  <div class="container page-head">
+    <nav class="breadcrumb">
+      <a href="#/">Beranda</a>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+      <a href="#/katalog">Katalog</a>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+      <a href="#/katalog?cat=${a.category}">${esc(catName(a.category))}</a>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+      <span>${esc(a.name)}</span>
+    </nav>
+
+    <div class="detail-layout">
+      <div>
+        <div class="detail-head">
+          ${markHTML(a, 72)}
+          <div style="min-width:0">
+            <h1>${esc(a.name)}</h1>
+            <p class="tagline">${esc(a.tagline)}</p>
+            <div class="detail-meta">
+              <span>★ <b>${a.rating}</b> rating</span>
+              <span><b>${a.sold.toLocaleString('id-ID')}</b> terjual</span>
+              <span>${statusPill(a.status)}</span>
+            </div>
+          </div>
+        </div>
+
+        <section class="detail-section">
+          <h3>Deskripsi</h3>
+          <p>${esc(a.description)}</p>
+        </section>
+
+        <section class="detail-section">
+          <h3>Fitur premium</h3>
+          <ul class="feature-list">
+            ${a.highlights.map(h => `
+              <li>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>${esc(h)}</span>
+              </li>`).join('')}
+          </ul>
+        </section>
+
+        <section class="detail-section">
+          <h3>Informasi produk</h3>
+          <div class="info-grid">
+            <div class="info-cell"><span>Jenis lisensi</span><b>${esc(a.licenseType)}</b></div>
+            <div class="info-cell"><span>Metode pemenuhan</span><b>${a.delivery === 'instant' ? 'Otomatis (instan)' : 'Manual (maks. 1×24 jam)'}</b></div>
+            <div class="info-cell"><span>Kompatibilitas</span><b>${esc(a.compat)}</b></div>
+            <div class="info-cell"><span>Ketersediaan</span><b>${a.status === 'available' ? 'Tersedia' : a.status === 'limited' ? 'Stok terbatas' : 'Tidak tersedia'}</b></div>
+          </div>
+        </section>
+
+        <section class="detail-section">
+          <h3>Panduan aktivasi</h3>
+          <ol class="steps">
+            ${a.activation.map(s => `<li><span>${esc(s)}</span></li>`).join('')}
+          </ol>
+        </section>
+
+        <section class="detail-section">
+          <h3>Ketentuan penggunaan</h3>
+          <ul class="feature-list">
+            ${a.terms.map(t => `
+              <li>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.01"/></svg>
+                <span>${esc(t)}</span>
+              </li>`).join('')}
+          </ul>
+        </section>
+      </div>
+
+      <aside>
+        <div class="buy-panel">
+          <div class="buy-head">
+            <div class="label">Harga paket terpilih</div>
+            <div class="amount" id="buyAmount">${fmt(selected.price)}</div>
+          </div>
+          <div class="plan-list" id="planList">
+            ${a.plans.map(p => {
+              const perMonth = Math.round(p.price / (p.id === '1m' ? 1 : p.id === '6m' ? 6 : 12));
+              const base = a.plans[0].price;
+              const saving = p.id === '1m' ? 0 : Math.round((1 - (p.price / (base * (p.id === '6m' ? 6 : 12)))) * 100);
+              return `
+              <div class="plan-opt ${p.id === selected.id ? 'selected' : ''}" data-action="select-plan" data-plan="${p.id}" data-app="${a.id}" role="radio" aria-checked="${p.id === selected.id}" tabindex="0">
+                <span class="plan-radio"></span>
+                <span class="plan-info">
+                  <b>${esc(p.name)}</b>
+                  <span>${esc(p.duration)} · ${fmt(perMonth)}/bln</span>
+                </span>
+                <span class="plan-price">
+                  ${fmt(p.price)}
+                  ${saving > 0 ? `<em>hemat ${saving}%</em>` : ''}
+                </span>
+              </div>`;
+            }).join('')}
+          </div>
+          <div class="buy-foot">
+            <button class="btn btn-primary btn-block" data-action="buy" data-app="${a.id}">Purchase now</button>
+            <div class="buy-note">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+              <span>Pembayaran aman melalui QRIS. Produk dikirim setelah pembayaran terverifikasi.</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  `;
+}
+
+/* ============================================================
+   VIEW — CHECKOUT
+   ============================================================ */
+
+function renderCheckout(){
+  const d = state.draft;
+  const a = appById(d.appId);
+  const plan = a.plans.find(p => p.id === d.planId) || a.plans[0];
+  const subtotal = plan.price;
+  const discount = state.coupon ? computeDiscount(state.coupon, subtotal) : 0;
+  const total = Math.max(0, subtotal - discount);
+
+  return `
+  <div class="container page-head">
+    <nav class="breadcrumb">
+      <a href="#/">Beranda</a>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+      <a href="#/app/${a.slug}">${esc(a.name)}</a>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+      <span>Checkout</span>
+    </nav>
+    <h1 style="font-size:30px">Checkout</h1>
+    <p class="lead" style="margin-top:8px;font-size:14px">Lengkapi data penerima. Akses akan dikirim ke email yang Anda masukkan.</p>
+
+    <div class="checkout-layout" style="margin-top:36px;padding-bottom:24px">
+      <form id="checkoutForm" novalidate>
+        <h3 style="margin-bottom:18px">Informasi pembeli</h3>
+        <div class="form-grid">
+          <div class="field" id="f-name">
+            <label for="buyerName">Nama lengkap</label>
+            <input id="buyerName" name="name" type="text" placeholder="Nama sesuai identitas" autocomplete="name" required />
+            <span class="err">Nama wajib diisi minimal 3 karakter.</span>
+          </div>
+          <div class="field" id="f-email">
+            <label for="buyerEmail">Email penerima <span>— akses dikirim ke sini</span></label>
+            <input id="buyerEmail" name="email" type="email" placeholder="nama@email.com" autocomplete="email" required />
+            <span class="err">Masukkan alamat email yang valid.</span>
+          </div>
+          <div class="field" id="f-phone">
+            <label for="buyerPhone">Nomor WhatsApp <span>— untuk notifikasi pesanan</span></label>
+            <input id="buyerPhone" name="phone" type="tel" placeholder="08xxxxxxxxxx" autocomplete="tel" required />
+            <span class="err">Masukkan nomor WhatsApp yang valid (10–15 digit).</span>
+          </div>
+          <div class="field">
+            <label for="buyerNote">Catatan <span>(opsional)</span></label>
+            <textarea id="buyerNote" name="note" placeholder="Contoh: mohon aktivasi setelah pukul 18.00"></textarea>
+          </div>
+        </div>
+
+        <h3 style="margin:36px 0 18px">Metode pembayaran</h3>
+        <div class="pay-methods">
+          <div class="pay-method selected">
+            <span class="logo">QRIS</span>
+            <div style="flex:1"><b>QRIS</b><span>Semua bank &amp; e-wallet · verifikasi otomatis</span></div>
+            <span class="pill pill-ok"><span class="dot"></span>Aktif</span>
+          </div>
+          <div class="pay-method disabled">
+            <span class="logo">VA</span>
+            <div style="flex:1"><b>Virtual Account</b><span>Segera tersedia</span></div>
+          </div>
+        </div>
+
+        <div class="buy-note" style="margin-top:24px">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l7 3v6c0 4.4-3 8.2-7 9-4-.8-7-4.6-7-9V6l7-3z"/></svg>
+          <span>Nominal pembayaran dihitung dan divalidasi di sisi server. Pastikan total sesuai sebelum melanjutkan.</span>
+        </div>
+      </form>
+
+      <aside>
+        <div class="summary">
+          <div class="summary-head">Ringkasan pesanan</div>
+          <div class="summary-body">
+            <div class="summary-item">
+              ${markHTML(a, 42)}
+              <div class="info">
+                <b>${esc(a.name)}</b>
+                <span>${esc(plan.name)} · ${esc(plan.duration)}</span>
+              </div>
+              <span class="amt">${fmt(subtotal)}</span>
+            </div>
+
+            <div class="summary-lines">
+              <div class="line"><span>Subtotal</span><span>${fmt(subtotal)}</span></div>
+              <div class="line ${discount ? 'discount' : ''}"><span>Diskon</span><span>${discount ? '− ' + fmt(discount) : fmt(0)}</span></div>
+              <div class="line total"><span>Total pembayaran</span><span id="totalAmount">${fmt(total)}</span></div>
+            </div>
+
+            <div>
+              <div class="promo-row">
+                <input id="promoInput" type="text" placeholder="Kode promo" value="${state.coupon ? esc(state.coupon) : ''}" />
+                <button class="btn btn-ghost btn-sm" type="button" data-action="apply-promo" style="height:38px">Terapkan</button>
+              </div>
+              <div class="hint" style="font-size:11.5px;color:var(--muted);margin-top:8px">Coba kode <b>ARKA10</b> untuk diskon 10%.</div>
+            </div>
+          </div>
+          <div class="summary-foot">
+            <button class="btn btn-primary btn-block" data-action="submit-checkout">Continue payment</button>
+            <p style="font-size:11px;color:var(--muted);text-align:center;line-height:1.5">Dengan melanjutkan, Anda menyetujui syarat &amp; ketentuan Arka Store.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  `;
+}
+
+function computeDiscount(code, subtotal){
+  if (!code) return 0;
+  const c = code.trim().toUpperCase();
+  if (c === 'ARKA10') return Math.round(subtotal * 0.10);
+  if (c === 'HEMAT25') return Math.min(25000, Math.round(subtotal * 0.25));
+  return 0;
+}
+
+/* ============================================================
+   VIEW — PAYMENT
+   ============================================================ */
+
+function renderPayment(){
+  const o = state.current;
+  const item = o.items[0];
+  const remaining = Math.max(0, o.expiresAt - Date.now());
+  const expired = remaining <= 0;
+
+  return `
+  <div class="container page-head payment-wrap">
+    <nav class="breadcrumb">
+      <a href="#/">Beranda</a>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+      <span>Pembayaran</span>
+    </nav>
+
+    <div class="status-banner ${expired ? 'expired' : o.paymentStatus === 'paid' ? 'paid' : 'pending'}" id="statusBanner">
+      ${o.paymentStatus === 'paid'
+        ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Pembayaran terverifikasi. Pesanan sedang diproses.</span>'
+        : expired
+          ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Batas waktu pembayaran telah habis.</span>'
+          : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Menunggu pembayaran. Selesaikan sebelum waktu habis.</span>'}
+    </div>
+
+    <div class="payment-grid">
+      <div class="qr-card">
+        <div class="qr-brand"><span class="qris-badge">QRIS</span> <span>Scan untuk membayar</span></div>
+        <div class="qr-frame" id="qrFrame">${qrSVG(o.orderId + o.total)}</div>
+        <div class="qr-amount">${fmt(o.total)}</div>
+        <div class="qr-sub">${esc(item.name)} · ${esc(item.plan)}</div>
+        <div style="margin-top:20px;display:flex;justify-content:center">
+          <span class="countdown ${expired?'expired':''}" id="countdown">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span id="countdownText">${fmtTime(remaining)}</span>
+          </span>
+        </div>
+      </div>
+
+      <div>
+        <div class="pay-info">
+          <div class="row">
+            <span>Order ID</span>
+            <b><span class="mono">${esc(o.orderId)}</span>
+              <button class="copy-btn" data-action="copy" data-copy="${esc(o.orderId)}" aria-label="Salin Order ID">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              </button>
+            </b>
+          </div>
+          <div class="row"><span>Produk</span><b>${esc(item.name)} — ${esc(item.plan)}</b></div>
+          <div class="row"><span>Email penerima</span><b>${esc(o.buyer.email)}</b></div>
+          <div class="row"><span>Nominal</span><b>${fmt(o.total)}</b></div>
+          <div class="row"><span>Metode</span><b>QRIS</b></div>
+          <div class="row"><span>Status pembayaran</span><b id="payStatusCell">${paymentPill(o.paymentStatus)}</b></div>
+          <div class="row"><span>Status pemenuhan</span><b id="fulfillStatusCell">${fulfillPill(o.fulfillmentStatus)}</b></div>
+        </div>
+
+        <div class="instructions">
+          <h3>Instruksi pembayaran</h3>
+          <ol>
+            <li><span>Buka aplikasi mobile banking atau e-wallet yang mendukung QRIS.</span></li>
+            <li><span>Pilih menu Scan QR, lalu arahkan ke kode QR di samping.</span></li>
+            <li><span>Pastikan nama merchant <b>Arka Store</b> dan nominal <b>${fmt(o.total)}</b> sesuai.</span></li>
+            <li><span>Selesaikan pembayaran. Status akan diperbarui otomatis oleh sistem.</span></li>
+            <li><span>Simpan bukti pembayaran hingga pesanan berstatus Completed.</span></li>
+          </ol>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:28px;flex-wrap:wrap">
+          <button class="btn btn-primary" data-action="check-status" id="checkBtn">Periksa status pembayaran</button>
+          <a class="btn btn-ghost" href="#/riwayat">Lihat riwayat pesanan</a>
+        </div>
+
+        <div id="deliverySlot">${o.paymentStatus === 'paid' && o.fulfillmentStatus === 'completed' ? deliveryHTML(o) : ''}</div>
+      </div>
+    </div>
+  </div>
+  `;
+}
+
+function deliveryHTML(o){
+  const a = appById(o.items[0].appId);
+  if (!o.license) return '';
+  return `
+    <div class="delivery-box">
+      <h3>Produk berhasil dikirim</h3>
+      <p>Akses ${esc(a.name)} sudah aktif. Data lisensi juga dikirim ke ${esc(o.buyer.email)}.</p>
+      <div class="license-key">
+        <code>${esc(o.license.key)}</code>
+        <button class="copy-btn" data-action="copy" data-copy="${esc(o.license.key)}" aria-label="Salin lisensi">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        </button>
+      </div>
+      <div style="display:flex;gap:28px;margin-top:16px;flex-wrap:wrap">
+        <div><div class="small" style="font-size:11px">Aktif sejak</div><b style="font-size:12.5px">${formatDate(o.license.activatedAt)}</b></div>
+        <div><div class="small" style="font-size:11px">Berlaku hingga</div><b style="font-size:12.5px">${formatDate(o.license.expiresAt)}</b></div>
+      </div>
+    </div>`;
+}
+
+function fmtTime(ms){
+  const s = Math.floor(ms/1000);
+  const m = Math.floor(s/60);
+  const sec = s % 60;
+  return String(m).padStart(2,'0') + ':' + String(sec).padStart(2,'0');
+}
+
+function formatDate(ts){
+  return new Date(ts).toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'numeric' });
+}
+function formatDateTime(ts){
+  return new Date(ts).toLocaleString('id-ID', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+}
+
+/* ============================================================
+   VIEW — ORDER HISTORY
+   ============================================================ */
+
+function renderHistory(){
+  const orders = [...state.orders].sort((a,b) => b.createdAt - a.createdAt);
+
+  return `
+  <div class="container page-head" style="padding-bottom:24px">
+    <nav class="breadcrumb">
+      <a href="#/">Beranda</a>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+      <span>Riwayat pesanan</span>
+    </nav>
+    <div class="page-title">
+      <div>
+        <h1 style="font-size:30px">Riwayat pesanan</h1>
+        <p class="lead" style="margin-top:8px;font-size:14px">Seluruh transaksi Anda beserta status pembayaran dan pemenuhan produk.</p>
+      </div>
+    </div>
+
+    ${orders.length ? `
+    <div class="panel" style="margin-top:28px">
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Aplikasi</th>
+              <th>Tanggal</th>
+              <th class="t-right">Total</th>
+              <th>Pembayaran</th>
+              <th>Pemenuhan</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${orders.map(o => `
+              <tr>
+                <td class="t-mono">${esc(o.orderId)}</td>
+                <td>${esc(o.items[0].name)}<div class="small" style="font-size:11px">${esc(o.items[0].plan)}</div></td>
+                <td>${formatDateTime(o.createdAt)}</td>
+                <td class="t-right">${fmt(o.total)}</td>
+                <td>${paymentPill(o.paymentStatus)}</td>
+                <td>${fulfillPill(o.fulfillmentStatus)}</td>
+                <td class="t-right">
+                  <button class="btn btn-ghost btn-sm" data-action="open-order" data-order="${esc(o.orderId)}">Detail</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    ` : `
+    <div class="empty" style="margin-top:28px">
+      <div class="empty-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      </div>
+      <b>Belum ada pesanan</b>
+      <p>Transaksi pertama Anda akan muncul di sini setelah checkout.</p>
+      <a class="btn btn-primary btn-sm" href="#/katalog">Jelajahi katalog</a>
+    </div>
+    `}
+  </div>
+  `;
+}
+
+/* ============================================================
+   VIEW — CUSTOMER DASHBOARD
+   ============================================================ */
+
+function renderAccount(){
+  const tab = state.accountTab;
+  const orders = [...state.orders].sort((a,b) => b.createdAt - a.createdAt);
+  const completed = orders.filter(o => o.fulfillmentStatus === 'completed');
+  const active = completed.filter(o => o.license && o.license.expiresAt > Date.now());
+
+  const tabs = [
+    ['overview','Ringkasan'],
+    ['orders','Pesanan saya'],
+    ['apps','Aplikasi saya'],
+    ['subscriptions','Langganan aktif'],
+    ['licenses','Lisensi'],
+    ['profile','Pengaturan profil'],
+    ['help','Pusat bantuan']
+  ];
+
+  let content = '';
+
+  if (tab === 'overview'){
+    content = `
+      <div class="stat-grid" style="margin-bottom:24px">
+        <div class="stat-cell"><span>Total pesanan</span><b>${orders.length}</b></div>
+        <div class="stat-cell"><span>Langganan aktif</span><b>${active.length}</b></div>
+        <div class="stat-cell"><span>Total pengeluaran</span><b style="font-size:18px">${fmt(orders.filter(o=>o.paymentStatus==='paid').reduce((s,o)=>s+o.total,0))}</b></div>
+        <div class="stat-cell"><span>Status akun</span><b style="font-size:18px">Terverifikasi</b></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Pesanan terakhir</h3><a class="btn btn-quiet btn-sm" href="#/riwayat">Lihat semua</a></div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Order ID</th><th>Aplikasi</th><th>Status</th><th class="t-right">Total</th></tr></thead>
+            <tbody>
+              ${orders.slice(0,4).map(o => `
+                <tr>
+                  <td class="t-mono">${esc(o.orderId)}</td>
+                  <td>${esc(o.items[0].name)}</td>
+                  <td>${paymentPill(o.paymentStatus)}</td>
+                  <td class="t-right">${fmt(o.total)}</td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
+  if (tab === 'orders'){
+    content = `
+      <div class="panel">
+        <div class="panel-head"><h3>Semua pesanan</h3><span class="small">${orders.length} transaksi</span></div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Order ID</th><th>Produk</th><th>Tanggal</th><th>Pembayaran</th><th>Pemenuhan</th><th class="t-right">Total</th></tr></thead>
+            <tbody>
+              ${orders.map(o => `
+                <tr>
+                  <td class="t-mono">${esc(o.orderId)}</td>
+                  <td>${esc(o.items[0].name)}</td>
+                  <td>${formatDate(o.createdAt)}</td>
+                  <td>${paymentPill(o.paymentStatus)}</td>
+                  <td>${fulfillPill(o.fulfillmentStatus)}</td>
+                  <td class="t-right">${fmt(o.total)}</td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
+  if (tab === 'apps'){
+    content = active.length ? `
+      <div class="panel">
+        <div class="panel-head"><h3>Aplikasi saya</h3></div>
+        <div style="padding:8px">
+          ${active.map(o => {
+            const a = appById(o.items[0].appId);
+            return `<div class="app-row" style="grid-template-columns:48px 1fr auto;padding:16px 12px">
+              ${markHTML(a, 44)}
+              <div class="app-main"><b>${esc(a.name)}</b><div class="meta">Aktif hingga ${formatDate(o.license.expiresAt)}</div></div>
+              <a class="btn btn-ghost btn-sm" href="#/app/${a.slug}">Buka</a>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>` : emptyState('Belum ada aplikasi aktif','Aplikasi akan muncul di sini setelah pembelian selesai.');
+  }
+
+  if (tab === 'subscriptions'){
+    content = active.length ? `
+      <div class="panel">
+        <div class="panel-head"><h3>Langganan aktif</h3></div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Produk</th><th>Paket</th><th>Aktivasi</th><th>Berakhir</th><th>Status</th></tr></thead>
+            <tbody>
+              ${active.map(o => `
+                <tr>
+                  <td>${esc(o.items[0].name)}</td>
+                  <td>${esc(o.items[0].plan)}</td>
+                  <td>${formatDate(o.license.activatedAt)}</td>
+                  <td>${formatDate(o.license.expiresAt)}</td>
+                  <td><span class="pill pill-ok"><span class="dot"></span>Aktif</span></td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>` : emptyState('Tidak ada langganan aktif','Langganan dengan masa aktif akan tercatat di sini.');
+  }
+
+  if (tab === 'licenses'){
+    content = active.length ? `
+      <div class="panel">
+        <div class="panel-head"><h3>Informasi lisensi</h3></div>
+        <div style="padding:8px">
+          ${active.map(o => `
+            <div style="padding:18px 14px;border-bottom:1px solid var(--line)">
+              <div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center">
+                <div><b style="font-size:13px">${esc(o.items[0].name)}</b><div class="small">${esc(o.items[0].plan)}</div></div>
+                <div class="license-key" style="margin:0;padding:8px 12px">
+                  <code style="font-size:12px">${esc(o.license.key)}</code>
+                  <button class="copy-btn" data-action="copy" data-copy="${esc(o.license.key)}" aria-label="Salin">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>`).join('')}
+        </div>
+      </div>` : emptyState('Belum ada lisensi','Lisensi digital akan tersedia setelah pesanan selesai diproses.');
+  }
+
+  if (tab === 'profile'){
+    content = `
+      <div class="panel">
+        <div class="panel-head"><h3>Pengaturan profil</h3></div>
+        <div style="padding:24px;max-width:520px">
+          <div class="form-grid">
+            <div class="field"><label>Nama lengkap</label><input type="text" value="Rizky Pratama" /></div>
+            <div class="field"><label>Email</label><input type="email" value="rizky@email.com" /></div>
+            <div class="field"><label>Nomor WhatsApp</label><input type="tel" value="081234567890" /></div>
+            <div class="field"><label>Password baru <span>(opsional)</span></label><input type="password" placeholder="••••••••" /></div>
+          </div>
+          <button class="btn btn-primary" style="margin-top:20px" data-action="toast" data-msg="Profil berhasil disimpan">Simpan perubahan</button>
+        </div>
+      </div>`;
+  }
+
+  if (tab === 'help'){
+    content = `
+      <div class="panel">
+        <div class="panel-head"><h3>Pusat bantuan</h3></div>
+        <div style="padding:8px">
+          ${[
+            ['Bagaimana cara melakukan pembayaran QRIS?','Buka halaman pembayaran, scan kode QR dengan aplikasi bank atau e-wallet, lalu pastikan nominal sesuai. Status diperbarui otomatis melalui webhook gateway.'],
+            ['Kapan produk saya dikirim?','Produk dengan pemenuhan otomatis dikirim segera setelah pembayaran terverifikasi, umumnya di bawah 2 menit. Produk manual diproses maksimal 1×24 jam.'],
+            ['Apakah lisensi bisa diperpanjang?','Ya. Anda dapat melakukan pembelian ulang pada paket yang sama sebelum masa aktif berakhir.'],
+            ['Bagaimana jika akses tidak berfungsi?','Hubungi dukungan dengan menyertakan Order ID. Tim kami akan memeriksa dan mengganti akses bila diperlukan.']
+          ].map(([q,a]) => `
+            <div style="padding:18px 14px;border-bottom:1px solid var(--line)">
+              <b style="font-size:13px;display:block;margin-bottom:5px;font-family:var(--font-display)">${esc(q)}</b>
+              <p style="font-size:12.5px;color:var(--ink-2);line-height:1.6">${esc(a)}</p>
+            </div>`).join('')}
+        </div>
+      </div>`;
+  }
+
+  return `
+  <div class="container page-head" style="padding-bottom:24px">
+    <nav class="breadcrumb">
+      <a href="#/">Beranda</a>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+      <span>Dashboard akun</span>
+    </nav>
+    <h1 style="font-size:30px">Halo, Rizky</h1>
+    <p class="lead" style="margin-top:8px;font-size:14px">Kelola pesanan, lisensi, dan pengaturan akun Anda di satu tempat.</p>
+
+    <div class="dash-layout" style="margin-top:36px">
+      <nav class="dash-nav">
+        ${tabs.map(([id,label]) => `<button class="${tab===id?'active':''}" data-action="account-tab" data-tab="${id}">${label}</button>`).join('')}
+        <div class="sep"></div>
+        <button data-action="nav" data-href="#/admin">Admin panel</button>
+      </nav>
+      <div>${content}</div>
+    </div>
+  </div>
+  `;
+}
+
+function emptyState(title, desc){
+  return `<div class="empty">
+    <div class="empty-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+    </div>
+    <b>${esc(title)}</b>
+    <p>${esc(desc)}</p>
+    <a class="btn btn-primary btn-sm" href="#/katalog">Jelajahi katalog</a>
+  </div>`;
+}
+
+/* ============================================================
+   VIEW — ADMIN
+   ============================================================ */
+
+function renderAdmin(){
+  const tab = state.adminTab;
+  const orders = [...state.orders].sort((a,b) => b.createdAt - a.createdAt);
+  const revenue = orders.filter(o => o.paymentStatus === 'paid').reduce((s,o) => s + o.total, 0);
+
+  const tabs = [
+    ['overview','Ringkasan'],
+    ['products','Produk'],
+    ['categories','Kategori'],
+    ['orders','Pesanan'],
+    ['payments','Pembayaran'],
+    ['customers','Pelanggan'],
+    ['discounts','Diskon'],
+    ['reports','Laporan']
+  ];
+
+  let content = '';
+
+  if (tab === 'overview'){
+    content = `
+      <div class="stat-grid" style="margin-bottom:24px">
+        <div class="stat-cell"><span>Pendapatan</span><b style="font-size:19px">${fmt(revenue)}</b><em>+12,4% bulan ini</em></div>
+        <div class="stat-cell"><span>Pesanan</span><b>${orders.length}</b><em>${orders.filter(o=>o.paymentStatus==='paid').length} terbayar</em></div>
+        <div class="stat-cell"><span>Produk aktif</span><b>${APPS.length}</b><em>${CATEGORIES.length} kategori</em></div>
+        <div class="stat-cell"><span>Menunggu proses</span><b>${orders.filter(o=>o.fulfillmentStatus==='processing').length}</b><em>Perlu tindakan</em></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Pesanan terbaru</h3><button class="btn btn-ghost btn-sm" data-action="admin-tab" data-tab="orders">Kelola pesanan</button></div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Order ID</th><th>Pelanggan</th><th>Produk</th><th>Pembayaran</th><th class="t-right">Total</th></tr></thead>
+            <tbody>
+              ${orders.slice(0,5).map(o => `
+                <tr>
+                  <td class="t-mono">${esc(o.orderId)}</td>
+                  <td>${esc(o.buyer?.name || 'Rizky Pratama')}</td>
+                  <td>${esc(o.items[0].name)}</td>
+                  <td>${paymentPill(o.paymentStatus)}</td>
+                  <td class="t-right">${fmt(o.total)}</td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
+  if (tab === 'products'){
+    content = `
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Manajemen produk</h3>
+          <div style="display:flex;gap:8px">
+            <input class="select" style="width:200px;padding-right:12px" placeholder="Cari produk…" />
+            <button class="btn btn-primary btn-sm" data-action="toast" data-msg="Form tambah produk dibuka">Tambah produk</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Produk</th><th>Kategori</th><th>Harga mulai</th><th>Status</th><th>Terjual</th><th></th></tr></thead>
+            <tbody>
+              ${APPS.map(a => `
+                <tr>
+                  <td><div style="display:flex;align-items:center;gap:10px">${markHTML(a,32)}<span>${esc(a.name)}</span></div></td>
+                  <td>${esc(catName(a.category))}</td>
+                  <td>${fmt(Math.min(...a.plans.map(p=>p.price)))}</td>
+                  <td>${statusPill(a.status)}</td>
+                  <td>${a.sold.toLocaleString('id-ID')}</td>
+                  <td class="t-right"><button class="btn btn-quiet btn-sm" data-action="toast" data-msg="Edit ${esc(a.name)}">Edit</button></td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
+  if (tab === 'categories'){
+    content = `
+      <div class="panel">
+        <div class="panel-head"><h3>Kategori</h3><button class="btn btn-primary btn-sm" data-action="toast" data-msg="Form kategori dibuka">Tambah kategori</button></div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Nama</th><th>Slug</th><th>Deskripsi</th><th>Jumlah produk</th><th></th></tr></thead>
+            <tbody>
+              ${CATEGORIES.map(c => `
+                <tr>
+                  <td><b style="font-weight:550">${esc(c.name)}</b></td>
+                  <td class="t-mono">${esc(c.id)}</td>
+                  <td style="color:var(--muted)">${esc(c.desc)}</td>
+                  <td>${APPS.filter(a=>a.category===c.id).length}</td>
+                  <td class="t-right"><button class="btn btn-quiet btn-sm" data-action="toast" data-msg="Edit kategori ${esc(c.name)}">Edit</button></td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
+  if (tab === 'orders'){
+    content = `
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Manajemen pesanan</h3>
+          <div style="display:flex;gap:8px">
+            <select class="select"><option>Semua status</option><option>Pending</option><option>Paid</option><option>Completed</option></select>
+            <select class="select"><option>7 hari terakhir</option><option>30 hari terakhir</option><option>Semua waktu</option></select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Order ID</th><th>Pelanggan</th><th>Produk</th><th>Tanggal</th><th>Pembayaran</th><th>Pemenuhan</th><th class="t-right">Total</th><th></th></tr></thead>
+            <tbody>
+              ${orders.map(o => `
+                <tr>
+                  <td class="t-mono">${esc(o.orderId)}</td>
+                  <td>${esc(o.buyer?.name || 'Rizky Pratama')}</td>
+                  <td>${esc(o.items[0].name)}</td>
+                  <td>${formatDate(o.createdAt)}</td>
+                  <td>${paymentPill(o.paymentStatus)}</td>
+                  <td>${fulfillPill(o.fulfillmentStatus)}</td>
+                  <td class="t-right">${fmt(o.total)}</td>
+                  <td class="t-right"><button class="btn btn-quiet btn-sm" data-action="open-order" data-order="${esc(o.orderId)}">Detail</button></td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
+  if (tab === 'payments'){
+    content = `
+      <div class="panel">
+        <div class="panel-head"><h3>Transaksi pembayaran</h3><span class="small">Sumber konfirmasi: webhook gateway</span></div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Order ID</th><th>Gateway Trx ID</th><th>Metode</th><th>Nominal</th><th>Status</th><th>Dibayar pada</th></tr></thead>
+            <tbody>
+              ${orders.map(o => `
+                <tr>
+                  <td class="t-mono">${esc(o.orderId)}</td>
+                  <td class="t-mono">${o.paymentStatus==='paid' ? 'TRX-'+o.orderId.slice(-8) : '—'}</td>
+                  <td>QRIS</td>
+                  <td>${fmt(o.total)}</td>
+                  <td>${paymentPill(o.paymentStatus)}</td>
+                  <td>${o.paymentStatus==='paid' ? formatDateTime(o.createdAt+60000) : '—'}</td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
+  if (tab === 'customers'){
+    const customers = [
+      ['Rizky Pratama','rizky@email.com',3,584000],
+      ['Dinda Ayu','dinda@email.com',2,124000],
+      ['Fajar Nugroho','fajar@email.com',1,359000],
+      ['Sarah Wijaya','sarah@email.com',4,782000],
+      ['Bagas Saputra','bagas@email.com',1,69000]
+    ];
+    content = `
+      <div class="panel">
+        <div class="panel-head"><h3>Pelanggan</h3><span class="small">${customers.length} pelanggan terdaftar</span></div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Nama</th><th>Email</th><th>Pesanan</th><th class="t-right">Total belanja</th><th>Status</th></tr></thead>
+            <tbody>
+              ${customers.map(([n,e,c,t]) => `
+                <tr>
+                  <td><b style="font-weight:550">${esc(n)}</b></td>
+                  <td style="color:var(--muted)">${esc(e)}</td>
+                  <td>${c}</td>
+                  <td class="t-right">${fmt(t)}</td>
+                  <td><span class="pill pill-ok"><span class="dot"></span>Aktif</span></td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
+  if (tab === 'discounts'){
+    content = `
+      <div class="panel">
+        <div class="panel-head"><h3>Kode diskon</h3><button class="btn btn-primary btn-sm" data-action="toast" data-msg="Form diskon dibuka">Buat kode</button></div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Kode</th><th>Tipe</th><th>Nilai</th><th>Batas pakai</th><th>Kedaluwarsa</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td class="t-mono">ARKA10</td><td>Persentase</td><td>10%</td><td>200</td><td>31 Des 2025</td><td><span class="pill pill-ok"><span class="dot"></span>Aktif</span></td></tr>
+              <tr><td class="t-mono">HEMAT25</td><td>Persentase</td><td>25% (maks Rp 25.000)</td><td>100</td><td>31 Des 2025</td><td><span class="pill pill-ok"><span class="dot"></span>Aktif</span></td></tr>
+              <tr><td class="t-mono">NEWBIE5</td><td>Nominal</td><td>Rp 5.000</td><td>500</td><td>31 Des 2025</td><td><span class="pill pill-ok"><span class="dot"></span>Aktif</span></td></tr>
+              <tr><td class="t-mono">RAMADAN20</td><td>Persentase</td><td>20%</td><td>50</td><td>01 Mei 2025</td><td><span class="pill pill-mute"><span class="dot"></span>Berakhir</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
+  if (tab === 'reports'){
+    content = `
+      <div class="stat-grid" style="margin-bottom:24px">
+        <div class="stat-cell"><span>Pendapatan kotor</span><b style="font-size:19px">${fmt(revenue)}</b></div>
+        <div class="stat-cell"><span>Rata-rata order</span><b style="font-size:19px">${fmt(orders.length ? Math.round(revenue/orders.length) : 0)}</b></div>
+        <div class="stat-cell"><span>Konversi</span><b>4,8%</b></div>
+        <div class="stat-cell"><span>Tingkat selesai</span><b>97,2%</b></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Penjualan per kategori</h3><button class="btn btn-ghost btn-sm" data-action="toast" data-msg="Laporan diekspor">Ekspor CSV</button></div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Kategori</th><th>Produk</th><th>Terjual</th><th class="t-right">Estimasi pendapatan</th></tr></thead>
+            <tbody>
+              ${CATEGORIES.map(c => {
+                const list = APPS.filter(a => a.category === c.id);
+                const sold = list.reduce((s,a)=>s+a.sold,0);
+                const est = list.reduce((s,a)=>s + a.sold * Math.min(...a.plans.map(p=>p.price)),0);
+                return `<tr>
+                  <td><b style="font-weight:550">${esc(c.name)}</b></td>
+                  <td>${list.length}</td>
+                  <td>${sold.toLocaleString('id-ID')}</td>
+                  <td class="t-right">${fmt(est)}</td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
+  return `
+  <div class="container page-head" style="padding-bottom:24px">
+    <nav class="breadcrumb">
+      <a href="#/">Beranda</a>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+      <span>Admin panel</span>
+    </nav>
+    <div class="page-title">
+      <div>
+        <h1 style="font-size:30px">Admin dashboard</h1>
+        <p class="lead" style="margin-top:8px;font-size:14px">Kelola produk, pesanan, pembayaran, dan pelanggan Arka Store.</p>
+      </div>
+      <span class="pill pill-warn"><span class="dot"></span>Akses terbatas · Role: Admin</span>
+    </div>
+
+    <div class="dash-layout" style="margin-top:36px">
+      <nav class="dash-nav">
+        ${tabs.map(([id,label]) => `<button class="${tab===id?'active':''}" data-action="admin-tab" data-tab="${id}">${label}</button>`).join('')}
+        <div class="sep"></div>
+        <button data-action="nav" data-href="#/akun">Kembali ke akun</button>
+      </nav>
+      <div>${content}</div>
+    </div>
+  </div>
+  `;
+}
+
+/* ============================================================
+   MISC VIEWS
+   ============================================================ */
+
+function renderNotFound(){
+  return `<div class="container" style="padding:80px 0">
+    <div class="empty">
+      <div class="empty-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+      </div>
+      <b>Halaman tidak ditemukan</b>
+      <p>Tautan yang Anda buka tidak tersedia atau sudah dipindahkan.</p>
+      <a class="btn btn-primary btn-sm" href="#/">Kembali ke beranda</a>
+    </div>
+  </div>`;
+}
+
+function renderEmptyDraft(){
+  return `<div class="container" style="padding:80px 0">
+    <div class="empty">
+      <div class="empty-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      </div>
+      <b>Belum ada produk dipilih</b>
+      <p>Pilih aplikasi dan paket terlebih dahulu untuk melanjutkan checkout.</p>
+      <a class="btn btn-primary btn-sm" href="#/katalog">Jelajahi katalog</a>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   ORDER FLOW
+   ============================================================ */
+
+function createOrder(buyer){
+  const { appId, planId } = state.draft;
+  const a = appById(appId);
+  const plan = a.plans.find(p => p.id === planId) || a.plans[0];
+  const subtotal = plan.price;
+  const discount = state.coupon ? computeDiscount(state.coupon, subtotal) : 0;
+  const total = Math.max(0, subtotal - discount);
+
+  const now = Date.now();
+  const orderId = 'ARK-' + String(new Date().getFullYear()).slice(2) +
+                  String(new Date().getMonth()+1).padStart(2,'0') + '-' +
+                  String(Math.floor(1000 + Math.random()*9000));
+
+  const order = {
+    orderId,
+    createdAt: now,
+    expiresAt: now + 15*60*1000,
+    items: [{ appId: a.id, planId: plan.id, name: a.name, plan: plan.name, price: subtotal }],
+    subtotal, discount, total,
+    paymentStatus: 'pending',
+    fulfillmentStatus: 'waiting',
+    method: 'QRIS',
+    buyer,
+    license: null,
+    delivery: a.delivery
+  };
+
+  state.orders.unshift(order);
+  saveOrders();
+  state.current = order;
+  state.coupon = null;
+  return order;
+}
+
+function markPaid(order){
+  if (order.paymentStatus === 'paid') return;
+  order.paymentStatus = 'paid';
+  order.fulfillmentStatus = 'processing';
+  order.paidAt = Date.now();
+  saveOrders();
+
+  const a = appById(order.items[0].appId);
+
+  if (a.delivery === 'instant'){
+    setTimeout(() => {
+      const plan = a.plans.find(p => p.id === order.items[0].planId) || a.plans[0];
+      const days = plan.id === '1m' ? 30 : plan.id === '6m' ? 180 : 365;
+      order.fulfillmentStatus = 'completed';
+      order.license = {
+        key: genLicenseKey(),
+        activatedAt: Date.now(),
+        expiresAt: Date.now() + days*86400000
+      };
+      saveOrders();
+      if (state.current && state.current.orderId === order.orderId){
+        refreshPaymentStatus();
+      }
+      toast('Pesanan selesai — lisensi telah dikirim', 'ok');
+    }, 2200);
+  } else {
+    setTimeout(() => {
+      if (state.current && state.current.orderId === order.orderId){
+        refreshPaymentStatus();
+      }
+    }, 400);
+  }
+}
+
+function genLicenseKey(){
+  const seg = () => Math.random().toString(36).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4).padEnd(4,'X');
+  return `ARK-${seg()}-${seg()}-${seg()}-${seg()}`;
+}
+
+function refreshPaymentStatus(){
+  const o = state.current;
+  if (!o) return;
+  const banner = $('#statusBanner');
+  const payCell = $('#payStatusCell');
+  const fulCell = $('#fulfillStatusCell');
+  const slot = $('#deliverySlot');
+
+  if (payCell) payCell.innerHTML = paymentPill(o.paymentStatus);
+  if (fulCell) fulCell.innerHTML = fulfillPill(o.fulfillmentStatus);
+
+  if (banner){
+    if (o.paymentStatus === 'paid'){
+      banner.className = 'status-banner paid';
+      banner.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>' +
+        (o.fulfillmentStatus === 'completed'
+          ? 'Pembayaran terverifikasi dan produk telah dikirim.'
+          : 'Pembayaran terverifikasi. Pesanan sedang diproses.') + '</span>';
+    }
+  }
+
+  if (slot && o.fulfillmentStatus === 'completed' && o.license && !$('.delivery-box', slot)){
+    slot.innerHTML = deliveryHTML(o);
+  }
+  if (slot && o.fulfillmentStatus === 'processing' && !$('.delivery-box', slot)){
+    slot.innerHTML = `<div class="delivery-box" style="border-color:var(--warn-border);background:var(--warn-soft)">
+      <h3 style="color:var(--warn)">Pesanan sedang diproses</h3>
+      <p style="color:#6B4E00">Produk ini menggunakan pemenuhan manual. Tim kami akan mengirim akses ke email Anda maksimal 1×24 jam.</p>
+    </div>`;
+  }
+}
+
+/* ============================================================
+   AFTER RENDER
+   ============================================================ */
+
+function afterRender(path){
+  if (path === '/pembayaran' && state.current){
+    const o = state.current;
+
+    const cdEl = $('#countdown');
+    const cdText = $('#countdownText');
+    state.payTimer = setInterval(() => {
+      const left = Math.max(0, o.expiresAt - Date.now());
+      if (cdText) cdText.textContent = fmtTime(left);
+      if (left <= 0){
+        clearInterval(state.payTimer);
+        state.payTimer = null;
+        if (cdEl) cdEl.classList.add('expired');
+        if (o.paymentStatus === 'pending'){
+          o.paymentStatus = 'expired';
+          o.fulfillmentStatus = 'waiting';
+          saveOrders();
+          refreshPaymentStatus();
+        }
+      }
+    }, 1000);
+
+    if (o.paymentStatus === 'pending'){
+      state.pollTimer = setInterval(() => {
+        if (!state.current || state.current.orderId !== o.orderId) return;
+        if (o.paymentStatus !== 'pending') { clearInterval(state.pollTimer); return; }
+        if (Date.now() - o.createdAt > 6000){
+          markPaid(o);
+          toast('Pembayaran diterima — pesanan diproses', 'ok');
+        }
+      }, 1500);
+    } else {
+      refreshPaymentStatus();
+    }
+  }
+}
+
+/* ============================================================
+   EVENT DELEGATION
+   ============================================================ */
+
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  const action = el.dataset.action;
+
+  if (action === 'nav'){
+    navigate(el.dataset.href);
+    return;
+  }
+
+  if (action === 'filter-cat'){
+    state.filters.cat = el.dataset.cat;
+    state.filters.page = 1;
+    render();
+    return;
+  }
+  if (action === 'page'){
+    const p = Number(el.dataset.page);
+    if (p >= 1){
+      state.filters.page = p;
+      render();
+    }
+    return;
+  }
+  if (action === 'reset-filter'){
+    state.filters = { q:'', cat:'all', price:'all', sort:'popular', page:1 };
+    render();
+    return;
+  }
+
+  if (action === 'select-plan'){
+    const appId = el.dataset.app;
+    const planId = el.dataset.plan;
+    state.draft = { appId, planId };
+    const a = appById(appId);
+    const plan = a.plans.find(p => p.id === planId);
+
+    $$('#planList .plan-opt').forEach(n => {
+      n.classList.toggle('selected', n.dataset.plan === planId);
+      n.setAttribute('aria-checked', n.dataset.plan === planId);
+    });
+    const amt = $('#buyAmount');
+    if (amt) amt.textContent = fmt(plan.price);
+    return;
+  }
+
+  if (action === 'buy'){
+    const appId = el.dataset.app;
+    const a = appById(appId);
+    const selectedEl = $('#planList .plan-opt.selected');
+    const planId = selectedEl ? selectedEl.dataset.plan : a.plans[0].id;
+    state.draft = { appId, planId };
+    state.coupon = null;
+    navigate('/checkout');
+    return;
+  }
+
+  if (action === 'apply-promo'){
+    const input = $('#promoInput');
+    const code = (input?.value || '').trim().toUpperCase();
+    if (!code){ toast('Masukkan kode promo terlebih dahulu'); return; }
+    const d = computeDiscount(code, appById(state.draft.appId).plans.find(p => p.id === state.draft.planId).price);
+    if (d > 0){
+      state.coupon = code;
+      toast('Kode promo diterapkan', 'ok');
+      render();
+    } else {
+      state.coupon = null;
+      toast('Kode promo tidak valid');
+      render();
+    }
+    return;
+  }
+
+  if (action === 'submit-checkout'){
+    const name = $('#buyerName');
+    const email = $('#buyerEmail');
+    const phone = $('#buyerPhone');
+    let valid = true;
+
+    const setErr = (fieldId, ok) => {
+      const f = $('#' + fieldId);
+      if (!f) return;
+      f.classList.toggle('invalid', !ok);
+      if (!ok) valid = false;
+    };
+
+    setErr('f-name', name.value.trim().length >= 3);
+    setErr('f-email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()));
+    setErr('f-phone', /^[0-9+\-\s]{10,15}$/.test(phone.value.trim()));
+
+    if (!valid){ toast('Periksa kembali data yang diisi'); return; }
+
+    createOrder({
+      name: name.value.trim(),
+      email: email.value.trim(),
+      phone: phone.value.trim(),
+      note: $('#buyerNote')?.value.trim() || ''
+    });
+    navigate('/pembayaran');
+    return;
+  }
+
+  if (action === 'check-status'){
+    const o = state.current;
+    if (!o) return;
+    if (o.paymentStatus === 'pending'){
+      if (Date.now() - o.createdAt > 4000){
+        markPaid(o);
+        toast('Pembayaran terverifikasi', 'ok');
+      } else {
+        toast('Pembayaran belum terdeteksi. Coba lagi beberapa saat.');
+      }
+    } else if (o.paymentStatus === 'paid'){
+      toast('Pembayaran sudah terverifikasi', 'ok');
+    } else {
+      toast('Pesanan tidak dapat diproses');
+    }
+    refreshPaymentStatus();
+    return;
+  }
+
+  if (action === 'copy'){
+    copyText(el.dataset.copy);
+    return;
+  }
+
+  if (action === 'account-tab'){
+    state.accountTab = el.dataset.tab;
+    render();
+    return;
+  }
+  if (action === 'admin-tab'){
+    state.adminTab = el.dataset.tab;
+    render();
+    return;
+  }
+
+  if (action === 'open-order'){
+    const id = el.dataset.order;
+    const o = state.orders.find(x => x.orderId === id);
+    if (!o) return;
+    state.current = o;
+    state.draft = { appId: o.items[0].appId, planId: o.items[0].planId };
+    navigate('/pembayaran');
+    return;
+  }
+
+  if (action === 'toast'){
+    toast(el.dataset.msg || 'Aksi dijalankan', 'ok');
+    return;
+  }
+});
+
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'priceFilter'){
+    state.filters.price = e.target.value;
+    state.filters.page = 1;
+    render();
+  }
+  if (e.target.id === 'sortFilter'){
+    state.filters.sort = e.target.value;
+    state.filters.page = 1;
+    render();
+  }
+});
+
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'headerSearch'){
+    state.filters.q = e.target.value;
+  }
+});
+document.addEventListener('keydown', (e) => {
+  if (e.target.id === 'headerSearch' && e.key === 'Enter'){
+    state.filters.page = 1;
+    if (!location.hash.startsWith('#/katalog')) navigate('/katalog');
+    else render();
+  }
+});
+
+$('#mobileToggle').addEventListener('click', () => {
+  $('#mobileNav').classList.toggle('open');
+});
+$('#mobileNav').addEventListener('click', (e) => {
+  if (e.target.tagName === 'A') $('#mobileNav').classList.remove('open');
+});
+
+window.addEventListener('hashchange', render);
+window.addEventListener('DOMContentLoaded', render);
+render();
+</script>
+</body>
+</html>
